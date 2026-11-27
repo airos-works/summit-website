@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 BASE = os.environ.get('BASE_PATH', '').rstrip('/')
 SITE_URL = (os.environ.get('SITE_URL') or 'https://summitbrowser.works').rstrip('/')
+# Pages reports http:// until HTTPS is enforced; the site is always served over HTTPS.
+SITE_URL = re.sub(r'^http://', 'https://', SITE_URL)
 DOMAIN = 'summitbrowser.works'
 
 REPO = 'https://github.com/airos-works/summit'
