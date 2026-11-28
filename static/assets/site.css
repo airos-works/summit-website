@@ -492,3 +492,4 @@ tbody th{font-weight:550;color:var(--ink)}
 .airos-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
 .airos-link:hover{color:var(--accent);text-decoration-color:currentColor}
 .hero .airos-link:hover,.closing .airos-link:hover{color:#a9dcf2}
+.plogo.logo-android{height:22px}.pchip .plogo.logo-android{height:21px}.plogo.tiny.logo-android{height:16px}

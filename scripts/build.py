@@ -118,7 +118,7 @@ PLATFORMS = [
      'text': 'The full experience: Summit is the default browser in every air/OS image, with GPU rendering, high-density screens, hardware video decoding and Web Bluetooth.'},
     {'id': 'haiku', 'name': 'Haiku', 'icon': 'leaf', 'logo': 'haiku.svg', 'status': 'available', 'arch': 'R1/beta6 · x86-64',
      'text': 'The same browser for a stock Haiku R1/beta6 installation. Pages are drawn on the CPU, since stock Haiku has no 3D drivers.'},
-    {'id': 'android', 'name': 'Android', 'icon': 'phone', 'status': 'next',
+    {'id': 'android', 'name': 'Android', 'icon': 'phone', 'logo': 'android.svg', 'status': 'next',
      'text': 'The first port. Summit’s touch layouts for phones and tablets already run on air/OS Mobile.'},
     {'id': 'linux', 'name': 'Linux', 'icon': 'terminal', 'logo': 'linux.svg', 'status': 'soon',
      'text': 'A desktop port to follow Android. Summit’s portable core is already built and tested on Linux.'},
@@ -129,7 +129,7 @@ PLAT = {p['id']: p for p in PLATFORMS}
 
 
 def plogo(p, cls=''):
-    """The platform's own logo (Android keeps the generic phone glyph)."""
+    """The platform's own logo."""
     if isinstance(p, str):
         p = PLAT[p]
     if not p.get('logo'):

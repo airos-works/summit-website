@@ -74,8 +74,10 @@ closing call to action.
   trademark of Haiku, Inc.); `linux.svg` is Tux by Larry Ewing
   (lewing@isc.tamu.edu) made with The GIMP, from Wikimedia Commons'
   `Tux.svg`, used with that acknowledgement; `windows.svg` is the four-pane
-  Windows logo (a trademark of Microsoft), drawn as plain squares. Android
-  keeps a generic phone glyph.
+  Windows logo (a trademark of Microsoft), drawn as plain squares;
+  `android.svg` is the Android robot by Google (CC BY 3.0), the geometry of
+  Wikimedia Commons' `Android_robot.svg` with its white separators made
+  transparent so it works on dark backgrounds.
 - Every "air/OS" in running text links to airos.works (`link_airos()` in
   `build.py`); headings, buttons, links, code and anything marked
   `data-nolink` are left alone.
