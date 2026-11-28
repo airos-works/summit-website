@@ -383,7 +383,7 @@ def home():
 <p class="center small muted">No dates yet. Watch <a href="{REPO}">airos-works/summit</a> on GitHub for news of each port.</p></section>
 {closing()}'''
     page('/', 'Summit: the modern web, natively',
-         'Summit is a fast, native WebKit browser for air/OS and Haiku with Chrome and Firefox extensions, GPU rendering and a 99.94% Interop 2026 score. Android, Linux and Windows are coming.',
+         f'Summit is a fast, native WebKit browser for air/OS and Haiku with Chrome and Firefox extensions, GPU rendering and a {y26["summit"]:.2f}% Interop 2026 score. Android, Linux and Windows are coming.',
          body, cls='home')
 
 
