@@ -67,6 +67,18 @@ closing call to action.
 - `static/assets/og.png` is rendered from `scripts/og/og.html` with headless
   Chromium at 1200×630.
 - Fonts are the visitor's system fonts (Inter where installed).
+- Platform logos in `static/assets/logos/`, used only to name the platforms
+  Summit runs on or will run on: `airos.svg` is the air/OS mark (airos.works'
+  `favicon.svg`); `haiku.svg` is the green leaf cut from Haiku's own
+  `data/artwork/HAIKU logo - black.svg` (the HAIKU logo is a registered
+  trademark of Haiku, Inc.); `linux.svg` is Tux by Larry Ewing
+  (lewing@isc.tamu.edu) made with The GIMP, from Wikimedia Commons'
+  `Tux.svg`, used with that acknowledgement; `windows.svg` is the four-pane
+  Windows logo (a trademark of Microsoft), drawn as plain squares. Android
+  keeps a generic phone glyph.
+- Every "air/OS" in running text links to airos.works (`link_airos()` in
+  `build.py`); headings, buttons, links, code and anything marked
+  `data-nolink` are left alone.
 
 Screenshots in `static/assets/screenshots/` are real captures of Summit on
 air/OS. `summit-hero.png` and `summit-update.png` were taken on the X399 on

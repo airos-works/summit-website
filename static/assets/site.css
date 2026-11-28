@@ -480,3 +480,15 @@ tbody th{font-weight:550;color:var(--ink)}
   .platform-strip{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .pchip a{flex-wrap:wrap;gap:4px 8px;font-size:14px;height:100%}
 }
+
+/* Platform logos */
+.plogo{display:block;height:20px;width:auto;flex:none}
+.plogo.logo-haiku{height:16px}
+.plogo.tiny{height:15px}.plogo.tiny.logo-haiku{height:12px}
+.pchip .plogo{height:19px}.pchip .plogo.logo-haiku{height:15px}
+.ficon .plogo{height:26px;max-width:36px;object-fit:contain}.ficon .plogo.logo-haiku{height:auto;width:36px}
+.step-top .plogo{height:24px}.step-top .plogo.logo-haiku{height:18px}
+/* air/OS mentions link to airos.works, in the text's own colour */
+.airos-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
+.airos-link:hover{color:var(--accent);text-decoration-color:currentColor}
+.hero .airos-link:hover,.closing .airos-link:hover{color:#a9dcf2}

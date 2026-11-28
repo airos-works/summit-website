@@ -114,17 +114,29 @@ def eyebrow(text, tag='p'):
 # ---------------------------------------------------------------- platforms
 
 PLATFORMS = [
-    {'id': 'airos', 'name': 'air/OS', 'icon': 'monitor', 'status': 'available', 'arch': 'x86-64 · ARM64',
+    {'id': 'airos', 'name': 'air/OS', 'icon': 'monitor', 'logo': 'airos.svg', 'status': 'available', 'arch': 'x86-64 · ARM64',
      'text': 'The full experience: Summit is the default browser in every air/OS image, with GPU rendering, high-density screens, hardware video decoding and Web Bluetooth.'},
-    {'id': 'haiku', 'name': 'Haiku', 'icon': 'leaf', 'status': 'available', 'arch': 'R1/beta6 · x86-64',
+    {'id': 'haiku', 'name': 'Haiku', 'icon': 'leaf', 'logo': 'haiku.svg', 'status': 'available', 'arch': 'R1/beta6 · x86-64',
      'text': 'The same browser for a stock Haiku R1/beta6 installation. Pages are drawn on the CPU, since stock Haiku has no 3D drivers.'},
     {'id': 'android', 'name': 'Android', 'icon': 'phone', 'status': 'next',
      'text': 'The first port. Summit’s touch layouts for phones and tablets already run on air/OS Mobile.'},
-    {'id': 'linux', 'name': 'Linux', 'icon': 'terminal', 'status': 'soon',
+    {'id': 'linux', 'name': 'Linux', 'icon': 'terminal', 'logo': 'linux.svg', 'status': 'soon',
      'text': 'A desktop port to follow Android. Summit’s portable core is already built and tested on Linux.'},
-    {'id': 'windows', 'name': 'Windows', 'icon': 'window', 'status': 'soon',
+    {'id': 'windows', 'name': 'Windows', 'icon': 'window', 'logo': 'windows.svg', 'status': 'soon',
      'text': 'The third port, after Android and Linux.'},
 ]
+PLAT = {p['id']: p for p in PLATFORMS}
+
+
+def plogo(p, cls=''):
+    """The platform's own logo (Android keeps the generic phone glyph)."""
+    if isinstance(p, str):
+        p = PLAT[p]
+    if not p.get('logo'):
+        return icon(p['icon'], ('icon ' + cls).strip())
+    return f'<img class="plogo logo-{p["id"]} {cls}" src="{asset("logos/" + p["logo"])}" alt="" loading="lazy">'
+
+
 STATUS = {'available': 'Available', 'next': 'Coming soon · next', 'soon': 'Coming soon'}
 
 
@@ -133,7 +145,7 @@ def platform_strip():
     for p in PLATFORMS:
         live = p['status'] == 'available'
         label = 'Available' if live else 'Coming soon'
-        chips.append(f'<li class="pchip {"live" if live else "soon"}"><a href="{u("/platforms/")}#{p["id"]}">{icon(p["icon"])}'
+        chips.append(f'<li class="pchip {"live" if live else "soon"}"><a href="{u("/platforms/")}#{p["id"]}">{plogo(p)}'
                      f'<span class="pname">{p["name"]}</span><span class="pstatus">{label}</span></a></li>')
     return f'<ul class="platform-strip" aria-label="Platforms">{"".join(chips)}</ul>'
 
@@ -196,6 +208,33 @@ def footer():
 </div></footer>'''
 
 
+VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'wbr', 'path', 'circle', 'rect', 'stop'}
+NOLINK = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'th', 'button', 'summary', 'code', 'pre', 'script', 'style',
+          'title', 'label', 'svg', 'nav'}
+
+
+def link_airos(markup):
+    """Link every "air/OS" in running text to airos.works: not inside links, headings, buttons,
+    code, table headings or anything marked data-nolink."""
+    out, stack = [], []
+    for tok in re.split(r'(<[^>]+>)', markup):
+        if tok.startswith('<') and not tok.startswith('<!'):
+            m = re.match(r'<(/?)([a-zA-Z0-9]+)', tok)
+            if m:
+                name = m.group(2).lower()
+                if m.group(1):
+                    for i in range(len(stack) - 1, -1, -1):
+                        if stack[i][0] == name:
+                            del stack[i:]
+                            break
+                elif name not in VOID and not tok.endswith('/>'):
+                    stack.append((name, name in NOLINK or 'data-nolink' in tok))
+        elif 'air/OS' in tok and not any(skip for _, skip in stack):
+            tok = tok.replace('air/OS', f'<a class="airos-link" href="{AIROS}">air/OS</a>')
+        out.append(tok)
+    return ''.join(out)
+
+
 THEME_BOOT = ("<script>try{var t=localStorage.getItem('summit-theme');if(t)document.documentElement.dataset.theme=t}catch(_){}</script>")
 
 
@@ -230,7 +269,7 @@ def page(path, title, description, body, active=None, cls=''):
 <a class="skip" href="#main">Skip to content</a>
 {header(active)}
 <main id="main">
-{body}
+{link_airos(body)}
 </main>
 {footer()}
 </body>
@@ -268,9 +307,9 @@ def bars(year, compact=False):
 
 
 def architecture():
-    natives = ''.join(f'<span class="layer-chip {"live" if p["status"] == "available" else "soon"}">{icon(p["icon"], "icon tiny")}{p["name"]}'
+    natives = ''.join(f'<span class="layer-chip {"live" if p["status"] == "available" else "soon"}">{plogo(p, "tiny")}{p["name"]}'
                       f'{"" if p["status"] == "available" else "<em>soon</em>"}</span>' for p in PLATFORMS)
-    return f'''<div class="stack" role="img" aria-label="Summit's layers: a native interface per platform over a portable core, over the WebKit engine">
+    return f'''<div class="stack" data-nolink role="img" aria-label="Summit's layers: a native interface per platform over a portable core, over the WebKit engine">
 <div class="layer l1"><div class="layer-head"><strong>Native interface</strong><span>One per platform: native windows, menus, dialogs and touch layouts</span></div><div class="layer-chips">{natives}</div></div>
 <div class="layer l2"><div class="layer-head"><strong>Summit core</strong><span>Portable C++, built and tested on Linux today</span></div>
 <div class="layer-chips"><span class="layer-chip">Profiles</span><span class="layer-chip">Bookmarks &amp; history</span><span class="layer-chip">Extensions</span><span class="layer-chip">Developer tools</span><span class="layer-chip">MCP server</span><span class="layer-chip">Downloads</span></div></div>
@@ -392,7 +431,7 @@ def roadmap():
     for p in PLATFORMS:
         state = {'available': 'Available now', 'next': 'Next', 'soon': 'Coming soon'}[p['status']]
         steps.append(f'''<li class="step {p['status']}" id="road-{p['id']}"><span class="node">{icon('check' if p['status'] == 'available' else 'clock', 'icon tiny')}</span>
-<div class="step-card"><div class="step-top">{icon(p['icon'])}<span class="badge {p['status']}">{state}</span></div>
+<div class="step-card"><div class="step-top">{plogo(p)}<span class="badge {p['status']}">{state}</span></div>
 <h3>{p['name']}</h3><p>{e(p['text'])}</p></div></li>''')
     return f'<ol class="roadmap">{"".join(steps)}</ol>'
 
@@ -441,7 +480,7 @@ def compatibility():
             for a in y['areas'])
         tabs.append(f'<button type="button" role="tab" id="tab-{y["year"]}" aria-controls="year-{y["year"]}" aria-selected="{"true" if k == 0 else "false"}">Interop {y["year"]}</button>')
         panels.append(f'''<section class="year" id="year-{y['year']}" role="tabpanel" aria-labelledby="tab-{y['year']}">
-<div class="year-head"><div><h2>Interop {y['year']}</h2><p>{e(y['summary'])} {e(y['detail'])}</p></div>
+<div class="year-head"><div><h2>Interop {y['year']}</h2><p>{e(y['detail'])}</p></div>
 <div class="score-card"><span class="big grad">{y['summit']:.2f}%</span><span>{y['tests']:,} tests · {y['as_run']:.2f}% on the first run</span></div></div>
 <div class="card">{bars(y['year'])}<p class="small muted">Other browsers: wpt.fyi, {e(y['wptfyi_note'])}. <a href="{y['wptfyi_url']}">wpt.fyi dashboard</a></p></div>
 <h3>Focus areas</h3>
@@ -478,7 +517,7 @@ def platforms():
         action = (f'<a class="btn primary small" href="{u("/download/")}#{p["id"]}">{icon("download", "icon tiny")} Download</a>' if live
                   else f'<a class="btn ghost small" href="{REPO}">{GITHUB} Follow on GitHub</a>')
         arch = f'<p class="arch">{p["arch"]}</p>' if p.get('arch') else ''
-        cards.append(f'''<article class="pcard {p['status']}" id="{p['id']}"><div class="pcard-top"><span class="ficon">{icon(p['icon'])}</span>
+        cards.append(f'''<article class="pcard {p['status']}" id="{p['id']}"><div class="pcard-top"><span class="ficon">{plogo(p)}</span>
 <span class="badge {p['status']}">{STATUS[p['status']]}</span></div><h2>{p['name']}</h2>{arch}<p>{e(p['text'])}</p>{action}</article>''')
     diff = [
         ('Page rendering', 'GL compositing on the GPU: NVIDIA, Panfrost on the ROCK 5, V3D on the Raspberry Pi', 'On the CPU'),
@@ -539,7 +578,7 @@ def download():
     air, hk = RELEASES['latest'], RELEASES['latest-haiku']
     arches = sorted({a['arch'] for a in air['assets']}, reverse=True)
     air_tabs = ''.join(f'<h4>{"x86-64" if a == "x86_64" else "ARM64"}</h4>{package_table(air, a)}' for a in arches)
-    soon = ''.join(f'''<article class="dl-soon" id="{p['id']}"><span class="ficon">{icon(p['icon'])}</span><div><h3>{p['name']}</h3>
+    soon = ''.join(f'''<article class="dl-soon" id="{p['id']}"><span class="ficon">{plogo(p)}</span><div><h3>{p['name']}</h3>
 <p>{e(p['text'])}</p></div><span class="badge {p['status']}">{STATUS[p['status']]}</span></article>''' for p in PLATFORMS if p['status'] != 'available')
     cmd = 'pkgman install ./summit_webkit-*.hpkg ./summit-*.hpkg'
     body = f'''<section class="page-hero"><div class="wrap">
@@ -548,14 +587,14 @@ def download():
 <p class="detected" hidden></p></div></section>
 <div class="wrap download-page">
 <section class="dl-card featured" id="airos">
-<div class="dl-head"><span class="ficon">{icon('monitor')}</span><div><h2>air/OS</h2><p class="arch">x86-64 · ARM64</p></div><span class="badge available">Included</span></div>
+<div class="dl-head"><span class="ficon">{plogo('airos')}</span><div><h2>air/OS</h2><p class="arch">x86-64 · ARM64</p></div><span class="badge available">Included</span></div>
 <p>Summit is already the default browser in every <a href="{AIROS}">air/OS image</a>. It updates itself: <strong>File › Check for Updates…</strong> finds the newest build, shows what changed and restarts into it with your tabs.</p>
 <details class="manual"><summary>Install or reinstall the packages by hand</summary>
 <p>Download the browser and its engine for your machine and install them together with <code>pkgman install</code>, or copy both into <code>/boot/system/packages</code>.</p>
 {air_tabs}<p class="small muted"><a href="{air['url']}">All files of this release</a></p></details></section>
 
 <section class="dl-card" id="haiku">
-<div class="dl-head"><span class="ficon">{icon('leaf')}</span><div><h2>Haiku R1/beta6</h2><p class="arch">x86-64</p></div><span class="badge available">Available</span></div>
+<div class="dl-head"><span class="ficon">{plogo('haiku')}</span><div><h2>Haiku R1/beta6</h2><p class="arch">x86-64</p></div><span class="badge available">Available</span></div>
 <p>For a stock Haiku R1/beta6 installation without air/OS’s changes. Download both packages into one folder and install them together; pkgman fetches what they need from HaikuPorts.</p>
 <div class="cmd"><pre><code>{e(cmd)}</code></pre><button class="copy" type="button" data-copy="{e(cmd)}" aria-label="Copy the command" hidden>{icon('copy', 'icon tiny')}</button></div>
 {package_table(hk, 'x86_64')}
