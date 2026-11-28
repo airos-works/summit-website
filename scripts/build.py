@@ -407,7 +407,7 @@ def home():
 <section class="wrap section compat-teaser">
 <div class="compat-copy">{eyebrow('Compatibility')}<h2>Near the top of every chart.</h2>
 <p>Interop measures how consistently browsers implement the features web developers ask for most. In the {y26['tests']:,} tests of Interop 2026, Summit scores {y26['summit']:.2f}%: {e(y26['summary'][0].lower() + y26['summary'][1:])}</p>
-<p class="small muted">Summit run on {day(COMPAT['interop']['run'])}; other browsers from wpt.fyi {e(y26['wptfyi_note'])}.</p>
+<p class="small muted"><em>Summit run on {day(COMPAT['interop']['run'])}; other browsers from wpt.fyi {e(y26['wptfyi_note'])}.</em></p>
 <a class="btn ghost" href="{u('/compatibility/')}">Full results {icon('arrow', 'icon tiny')}</a></div>
 <div class="compat-chart card">{bars(2026, True)}</div></section>
 
