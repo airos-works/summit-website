@@ -78,9 +78,10 @@ closing call to action.
   `android.svg` is the Android robot by Google (CC BY 3.0), the geometry of
   Wikimedia Commons' `Android_robot.svg` with its white separators made
   transparent so it works on dark backgrounds.
-- Every "air/OS" in running text links to airos.works (`link_airos()` in
-  `build.py`); headings, buttons, links, code and anything marked
-  `data-nolink` are left alone.
+- Every "air/OS" in running text links to airos.works and every "Haiku" to
+  haiku-os.org (`link_names()` in `build.py`, both with the `airos-link`
+  style); headings, buttons, links, code and anything marked `data-nolink`
+  are left alone.
 
 Screenshots in `static/assets/screenshots/` are real captures of Summit on
 air/OS. `summit-hero.png` and `summit-update.png` were taken on the X399 on

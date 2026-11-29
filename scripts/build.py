@@ -28,6 +28,7 @@ REPO = 'https://github.com/airos-works/summit'
 DOCS = REPO + '/blob/main/'
 ISSUES = REPO + '/issues'
 AIROS = 'https://airos.works'
+HAIKU = 'https://www.haiku-os.org'
 REDDIT = 'https://www.reddit.com/r/air_os/'
 
 FEATURES = json.loads((ROOT / 'content' / 'features.json').read_text())
@@ -200,7 +201,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="footer-top">
 <div class="footer-brand"><a class="brand" href="{u('/')}"><img src="{asset('summit.svg')}" alt="" width="36" height="36"><span>Summit</span></a>
-<p>A native WebKit browser from the <a href="{AIROS}">air/OS</a> project. Available for air/OS and Haiku; Android, Linux and Windows are coming.</p>
+<p>A native WebKit browser from the <a href="{AIROS}">air/OS</a> project. Available for air/OS and <a href="{HAIKU}">Haiku</a>; Android, Linux and Windows are coming.</p>
 <a class="btn ghost small" href="{REPO}">{GITHUB} airos-works/summit</a></div>
 <div class="footer-links">{links}</div></div>
 <div class="footer-bottom"><p>Summit’s application code is MIT licensed. WebKit and bundled components keep their own licenses.</p>
@@ -213,9 +214,12 @@ NOLINK = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'th', 'button', 'summary', 'c
           'title', 'label', 'svg', 'nav'}
 
 
-def link_airos(markup):
-    """Link every "air/OS" in running text to airos.works: not inside links, headings, buttons,
-    code, table headings or anything marked data-nolink."""
+HAIKU_WORD = re.compile(r'\bHaiku\b')  # not HaikuPorts
+
+
+def link_names(markup):
+    """Link every "air/OS" in running text to airos.works and every "Haiku" to haiku-os.org: not
+    inside links, headings, buttons, code, table headings or anything marked data-nolink."""
     out, stack = [], []
     for tok in re.split(r'(<[^>]+>)', markup):
         if tok.startswith('<') and not tok.startswith('<!'):
@@ -229,8 +233,9 @@ def link_airos(markup):
                             break
                 elif name not in VOID and not tok.endswith('/>'):
                     stack.append((name, name in NOLINK or 'data-nolink' in tok))
-        elif 'air/OS' in tok and not any(skip for _, skip in stack):
+        elif not any(skip for _, skip in stack):
             tok = tok.replace('air/OS', f'<a class="airos-link" href="{AIROS}">air/OS</a>')
+            tok = HAIKU_WORD.sub(f'<a class="airos-link" href="{HAIKU}">Haiku</a>', tok)
         out.append(tok)
     return ''.join(out)
 
@@ -269,7 +274,7 @@ def page(path, title, description, body, active=None, cls=''):
 <a class="skip" href="#main">Skip to content</a>
 {header(active)}
 <main id="main">
-{link_airos(body)}
+{link_names(body)}
 </main>
 {footer()}
 </body>
