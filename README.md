@@ -80,8 +80,10 @@ closing call to action.
   transparent so it works on dark backgrounds.
 - Every "air/OS" in running text links to airos.works and every "Haiku" to
   haiku-os.org (`link_names()` in `build.py`, both with the `airos-link`
-  style); headings, buttons, links, code and anything marked `data-nolink`
-  are left alone.
+  style); buttons, links, code and anything marked `data-nolink` are left
+  alone. "Haiku" is linked in headings and table headings as well, "air/OS"
+  is not. The download page's "You seem to be on…" line in `site.js` carries
+  the same two links.
 
 Screenshots in `static/assets/screenshots/` are real captures of Summit on
 air/OS. `summit-hero.png` and `summit-update.png` were taken on the X399 on

@@ -212,6 +212,7 @@ def footer():
 VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'wbr', 'path', 'circle', 'rect', 'stop'}
 NOLINK = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'th', 'button', 'summary', 'code', 'pre', 'script', 'style',
           'title', 'label', 'svg', 'nav'}
+HEADINGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'th'}
 
 
 HAIKU_WORD = re.compile(r'\bHaiku\b')  # not HaikuPorts
@@ -219,7 +220,8 @@ HAIKU_WORD = re.compile(r'\bHaiku\b')  # not HaikuPorts
 
 def link_names(markup):
     """Link every "air/OS" in running text to airos.works and every "Haiku" to haiku-os.org: not
-    inside links, headings, buttons, code, table headings or anything marked data-nolink."""
+    inside links, buttons, code or anything marked data-nolink. "Haiku" is linked in headings and
+    table headings too; "air/OS" is not."""
     out, stack = [], []
     for tok in re.split(r'(<[^>]+>)', markup):
         if tok.startswith('<') and not tok.startswith('<!'):
@@ -232,9 +234,11 @@ def link_names(markup):
                             del stack[i:]
                             break
                 elif name not in VOID and not tok.endswith('/>'):
-                    stack.append((name, name in NOLINK or 'data-nolink' in tok))
-        elif not any(skip for _, skip in stack):
-            tok = tok.replace('air/OS', f'<a class="airos-link" href="{AIROS}">air/OS</a>')
+                    skip = name in NOLINK or 'data-nolink' in tok
+                    stack.append((name, skip, skip and name not in HEADINGS))
+        elif not any(hard for _, _, hard in stack):
+            if not any(skip for _, skip, _ in stack):
+                tok = tok.replace('air/OS', f'<a class="airos-link" href="{AIROS}">air/OS</a>')
             tok = HAIKU_WORD.sub(f'<a class="airos-link" href="{HAIKU}">Haiku</a>', tok)
         out.append(tok)
     return ''.join(out)

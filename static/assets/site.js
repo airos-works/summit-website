@@ -94,7 +94,9 @@
     var ua = navigator.userAgent;
     var message = '', card = null;
     if (/Haiku/i.test(ua)) {
-      message = 'You seem to be on air/OS or Haiku: Summit is ready for you below.';
+      // Static markup, so the two names link as they do in the rest of the site.
+      message = 'You seem to be on <a class="airos-link" href="https://airos.works">air/OS</a> or ' +
+        '<a class="airos-link" href="https://www.haiku-os.org">Haiku</a>: Summit is ready for you below.';
       card = document.getElementById('airos');
     } else if (/Android/i.test(ua)) {
       message = 'You seem to be on Android: Summit for Android is the next port. Watch GitHub for news.';
@@ -107,7 +109,7 @@
       card = document.getElementById('linux');
     }
     if (message) {
-      detected.textContent = message;
+      detected.innerHTML = message;
       detected.hidden = false;
       if (card) card.classList.add('mine');
     }
