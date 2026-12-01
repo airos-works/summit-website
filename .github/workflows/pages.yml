@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [summit-released]
+  # Summit's CI pushes data/releases.json after every release it publishes
+  # (see the README); the schedule is only a fallback for a missed update.
   schedule:
     - cron: '41 */6 * * *'
 permissions:

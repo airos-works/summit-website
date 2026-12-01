@@ -24,11 +24,31 @@ the Pages workflow takes both from the repository's Pages settings.
 ## Deployment
 
 `.github/workflows/pages.yml` builds and deploys on every push to `main`,
-every six hours (to pick up new Summit releases) and on a
-`repository_dispatch` of type `summit-released`. The custom domain is
+on a `repository_dispatch` of type `summit-released`, and every six hours
+as a fallback (GitHub runs that schedule late, often only twice a day). The
+custom domain is
 `summitbrowser.works` (`CNAME` in the build output); its DNS needs GitHub
 Pages' A/AAAA records on the apex and `www` as a CNAME to
 `airos-works.github.io`.
+
+### Download links follow Summit's CI
+
+Summit's CI recreates the rolling `latest` and `latest-haiku` releases on
+every build, and the package file names carry the build's date, so the links
+of the build before stop working the moment a new one is published. The
+Summit build therefore updates this site itself: after publishing, its
+workflow (airos-ci `.github/workflows/summit.yml`, `summit/update-website.sh`)
+clones this repository, runs `scripts/sync.py --strict --commit <built
+commit>`, builds and checks the site, and pushes `data/releases.json` as
+"Downloads: Summit <commit>" by air/OS CI. That push deploys the site, about
+a minute after the release.
+
+It pushes with a deploy key of this repository ("Summit CI: download
+links", write access), whose private half is the secret
+`SUMMIT_WEBSITE_DEPLOY_KEY` of airos-works/summit; nothing else has it. A
+failed update fails the Summit run ("Update the website's download links").
+To repair the links by hand, run this workflow (`gh workflow run pages.yml`):
+the build reads the releases again.
 
 ## Content
 

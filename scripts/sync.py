@@ -6,7 +6,13 @@ packages for a stock Haiku R1/beta6. Uses GH_TOKEN / GITHUB_TOKEN when set,
 or the signed-in `gh` CLI; without either it reads the API anonymously. When
 GitHub cannot be reached the committed snapshot is kept, so the site always
 builds.
+
+`--strict` fails instead of keeping the snapshot, and `--commit SHA` also
+fails unless the `latest` release was built from that commit. Summit's CI
+uses both (airos-ci `summit/update-website.sh`) right after it publishes: it
+commits the new snapshot here, and that push deploys the site.
 """
+import argparse
 import json
 import os
 import re
@@ -68,11 +74,25 @@ def release(tag):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--strict', action='store_true', help='fail when the releases cannot be read')
+    parser.add_argument('--commit', metavar='SHA', help='fail unless the latest release was built from SHA')
+    args = parser.parse_args()
     try:
         releases = {tag: release(tag) for tag in TAGS}
+        for tag, data in releases.items():
+            if not data['assets']:
+                raise RuntimeError(f'release {tag} has no packages')
     except Exception as error:  # network, rate limit, missing release
+        if args.strict or args.commit:
+            print(f'sync: {error}', file=sys.stderr)
+            return 1
         print(f'sync: keeping the committed snapshot ({error})', file=sys.stderr)
         return 0
+    built = releases['latest']['commit']
+    if args.commit and not (built and args.commit.startswith(built)):
+        print(f'sync: the latest release is from {built or "?"}, not {args.commit[:7]}', file=sys.stderr)
+        return 1
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if old.get('releases') == releases:
         print('sync: releases unchanged')
