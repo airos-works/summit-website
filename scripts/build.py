@@ -564,7 +564,7 @@ def size(n):
     return f'{n / 1048576:.1f} MB' if n >= 1048576 else f'{max(1, n // 1024)} KB'
 
 
-ROLE = {'summit': 'The browser', 'summit_webkit': 'Its WebKit engine', 'summit_webkitlegacy': 'Optional: the BWebView API for other apps'}
+ROLE = {'summit': 'The browser', 'summit_webkit': 'Its WebKit engine', 'summit_webkitlegacy': 'Optional: the BWebView API for other apps', 'summit_tor': 'Optional: Tor for private windows with Tor (Summit installs it when one is first opened)'}
 
 
 def package_table(rel, arch):

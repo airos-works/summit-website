@@ -106,6 +106,10 @@
      "Nothing you visit is added to history; cookies, site data and caches are forgotten when the last private window closes."
     ],
     [
+     "Private windows with Tor",
+     "Summit runs its own tor for these windows: each site on its own circuits, onion sites with an onion lock, Onion-Location, the strictest fingerprinting protection, and obfs4, Snowflake or meek bridges where Tor is blocked. Not a replacement for Tor Browser."
+    ],
+    [
      "Cross-site tracking prevention",
      "On by default: embedded content from other sites neither sends nor stores its cookies, and private windows strip click-tracking parameters from the addresses they open."
     ],
@@ -134,6 +138,10 @@
     [
      "Privacy",
      "docs/browser-privacy.md"
+    ],
+    [
+     "Tor windows",
+     "docs/tor-windows.md"
     ],
     [
      "Tracking prevention",
