@@ -130,8 +130,8 @@ def eyebrow(text, tag='p'):
 PLATFORMS = [
     {'id': 'airos', 'name': 'air/OS', 'icon': 'monitor', 'logo': 'airos.svg', 'status': 'available', 'arch': 'x86-64 · ARM64',
      'text': 'The full experience: Summit is the default browser in every air/OS image, with GPU rendering, high-density screens, hardware video decoding and Web Bluetooth.'},
-    {'id': 'haiku', 'name': 'Haiku', 'icon': 'leaf', 'logo': 'haiku.svg', 'status': 'available', 'arch': 'R1/beta6 · x86-64',
-     'text': 'The same browser for a stock Haiku R1/beta6 installation. Pages are drawn on the CPU, since stock Haiku has no 3D drivers.'},
+    {'id': 'haiku', 'name': 'Haiku', 'icon': 'leaf', 'logo': 'haiku.svg', 'status': 'available', 'arch': 'R1/beta6 x86-64 · ARM64 nightly',
+     'text': 'The same browser for a stock Haiku installation: R1/beta6 on x86-64, the nightly on ARM64. Pages are drawn on the CPU, since stock Haiku has no 3D drivers.'},
     {'id': 'android', 'name': 'Android', 'icon': 'phone', 'logo': 'android.svg', 'status': 'next',
      'text': 'The first port. Summit’s touch layouts for phones and tablets already run on air/OS Mobile.'},
     {'id': 'linux', 'name': 'Linux', 'icon': 'terminal', 'logo': 'linux.svg', 'status': 'soon',
@@ -140,6 +140,15 @@ PLATFORMS = [
      'text': 'The third port, after Android and Linux.'},
 ]
 PLAT = {p['id']: p for p in PLATFORMS}
+# Android is available from its first published build (the rolling latest-android
+# release, data/releases.json); until then it stays the next port.
+ANDROID = RELEASES.get('latest-android')
+if ANDROID:
+    PLAT['android'].update(status='available', arch='Android 13 or later · ARM64 · x86-64',
+                           text='Summit for phones, tablets and foldables: the same WebKit engine, extensions and blocker as on air/OS, under a native Android interface.')
+    PLAT['linux']['status'] = 'next'
+TODAY = 'air/OS, Haiku and Android' if ANDROID else 'air/OS and Haiku'
+COMING = 'Linux and Windows' if ANDROID else 'Android, Linux and Windows'
 
 
 def plogo(p, cls=''):
@@ -224,7 +233,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="footer-top">
 <div class="footer-brand"><a class="brand" href="{u('/')}"><img src="{asset('summit.svg')}" alt="" width="36" height="36"><span>Summit</span></a>
-<p>A native WebKit browser from the <a href="{AIROS}">air/OS</a> project. Available for air/OS and <a href="{HAIKU}">Haiku</a>; Android, Linux and Windows are coming.</p>
+<p>A native WebKit browser from the <a href="{AIROS}">air/OS</a> project. Available for air/OS{',' if ANDROID else ' and'} <a href="{HAIKU}">Haiku</a>{' and Android' if ANDROID else ''}; {COMING} are coming.</p>
 <a class="btn ghost small" href="{REPO}">{GITHUB} airos-works/summit</a></div>
 <div class="footer-links">{links}</div></div>
 <div class="footer-bottom"><p>Summit’s application code is MIT licensed. WebKit and bundled components keep their own licenses.</p>
@@ -354,7 +363,7 @@ def closing():
     return f'''<section class="closing"><div class="closing-art" aria-hidden="true"></div>
 <div class="wrap closing-inner">{eyebrow('Get Summit')}
 <h2>Reach the whole web.</h2>
-<p>Summit comes with every air/OS image, and installs on Haiku in two packages. Android, Linux and Windows are next.</p>
+<p>Summit comes with every air/OS image, and installs on Haiku in two packages{' and on Android from one APK' if ANDROID else ''}. {COMING} are next.</p>
 <div class="actions"><a class="btn primary" href="{u('/download/')}">{icon('download')} Download</a>
 <a class="btn ghost" href="{REPO}">{GITHUB} Star on GitHub</a></div></div></section>'''
 
@@ -401,7 +410,7 @@ def home():
 <div class="wrap hero-inner">
 <a class="announce" href="{u('/compatibility/')}"><span class="dot"></span><span>Interop 2026: <strong>{y26['summit']:.2f}%</strong></span><span class="announce-cta">See the results {icon('arrow', 'icon tiny')}</span></a>
 <h1>The modern web,<br><span class="grad">natively.</span></h1>
-<p class="lead">Summit is a fast, multiprocess WebKit browser built natively for air/OS and Haiku, with Chrome and Firefox extensions, GPU rendering, built-in tracker blocking and real developer tools. Android, Linux and Windows are on the way.</p>
+<p class="lead">Summit is a fast, multiprocess WebKit browser built natively for {TODAY}, with Chrome and Firefox extensions, GPU rendering, built-in tracker blocking and real developer tools. {COMING} are on the way.</p>
 <div class="actions"><a class="btn primary" href="{u('/download/')}">{icon('download')} Download Summit</a>
 <a class="btn ghost" href="{REPO}">{GITHUB} View on GitHub</a></div>
 <p class="hero-note">Free and open source · Included in every air/OS image</p>
@@ -421,7 +430,7 @@ def home():
 <div><dt>Interop 2026 score, across {y26['tests']:,} labelled tests</dt><dd><span class="grad">{y26['summit']:.2f}%</span></dd></div>
 <div><dt>html5test.co points, of {h5['maximum']}</dt><dd>{summit_h5}</dd></div>
 <div><dt>Extension stores: Chrome Web Store and Firefox Add-ons</dt><dd>2</dd></div>
-<div><dt>Platforms: air/OS and Haiku today; Android, Linux and Windows coming</dt><dd>2<small>+3</small></dd></div>
+<div><dt>Platforms: {TODAY} today; {COMING} coming</dt><dd>{3 if ANDROID else 2}<small>+{2 if ANDROID else 3}</small></dd></div>
 </dl></section>
 
 <section class="wrap section">
@@ -448,16 +457,16 @@ def home():
 
 <section class="wrap section">
 <div class="section-head">{eyebrow('Built to travel')}<h2>One browser core.<br><span class="muted">A native interface for every platform.</span></h2>
-<p class="lead">Summit keeps its browser logic in portable C++ under a native interface for each system, on top of WebKit. That is how it will reach Android, Linux and Windows without becoming a lowest-common-denominator app.</p></div>
+<p class="lead">Summit keeps its browser logic in portable C++ under a native interface for each system, on top of WebKit. {'That is how it reached Android, and how it will reach Linux and Windows,' if ANDROID else 'That is how it will reach Android, Linux and Windows'} without becoming a lowest-common-denominator app.</p></div>
 {architecture()}</section>
 
 <section class="wrap section roadmap-section">
-<div class="section-head">{eyebrow('Roadmap')}<h2>Today air/OS and Haiku.<br><span class="muted">Tomorrow, everywhere you browse.</span></h2></div>
+<div class="section-head">{eyebrow('Roadmap')}<h2>Today {TODAY}.<br><span class="muted">Tomorrow, everywhere you browse.</span></h2></div>
 {roadmap()}
 <p class="center small muted">No dates yet. Watch <a href="{REPO}">airos-works/summit</a> on GitHub for news of each port.</p></section>
 {closing()}'''
     page('/', 'Summit: the modern web, natively',
-         f'Summit is a fast, native WebKit browser for air/OS and Haiku with Chrome and Firefox extensions, GPU rendering and a {y26["summit"]:.2f}% Interop 2026 score. Android, Linux and Windows are coming.',
+         f'Summit is a fast, native WebKit browser for {TODAY} with Chrome and Firefox extensions, GPU rendering and a {y26["summit"]:.2f}% Interop 2026 score. {COMING} are coming.',
          body, cls='home')
 
 
@@ -562,12 +571,12 @@ def platforms():
         ('Video decoding', 'Hardware decoders where the machine has them: NVDEC, AMD UVD, Rockchip MPP, Raspberry Pi MMAL', 'Software, through FFmpeg'),
         ('Web Bluetooth', 'Through the air/OS Bluetooth LE stack', 'Not available: Haiku’s stack has no LE connections'),
         ('Everything else', 'Same browser: tabs, extensions, privacy, developer tools, updates', 'Same browser'),
-        ('Architectures', 'x86-64 and ARM64', 'x86-64'),
+        ('Architectures', 'x86-64 and ARM64', 'x86-64 on R1/beta6; ARM64 on the nightly (Haiku has no ARM64 release)'),
     ]
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in diff)
     body = f'''<section class="page-hero"><div class="wrap">
 {eyebrow('Platforms')}<h1>Native today.<br><span class="grad">Everywhere next.</span></h1>
-<p class="lead">Summit started on air/OS and Haiku, where it is the native WebKit browser. Ports to Android, Linux and Windows are coming, in that order, each with its own native interface.</p></div></section>
+<p class="lead">Summit started on air/OS and Haiku, where it is the native WebKit browser. {'Android came next; Linux and Windows follow, in that order' if ANDROID else 'Ports to Android, Linux and Windows are coming, in that order'}, each with its own native interface.</p></div></section>
 <div class="wrap">
 <div class="pgrid">{''.join(cards)}</div>
 <section class="section"><div class="section-head">{eyebrow('air/OS and Haiku')}<h2>Two builds of every release.</h2>
@@ -577,12 +586,12 @@ def platforms():
 <section class="section"><div class="section-head">{eyebrow('How the ports work')}<h2>Built to travel.</h2>
 <p class="lead">Summit’s browser logic (profiles, bookmarks, history, extensions, developer tools, the MCP server) is portable C++ that already builds and runs its tests on Linux. Each platform gets its own native interface on top, and WebKit underneath.</p></div>
 {architecture()}
-<div class="callout"><span class="ficon">{icon('phone')}</span><div><h3>Ready for touch</h3><p>Summit already has phone and tablet layouts, a tab grid and a share sheet on air/OS Mobile: the groundwork for Android. <a href="{u('/features/')}#touch">Touch and mobile layout</a></p></div></div></section>
+<div class="callout"><span class="ficon">{icon('phone')}</span><div><h3>Ready for touch</h3><p>Summit has phone and tablet layouts, a tab grid and a share sheet on air/OS Mobile{', and a native interface for phones, tablets and foldables on Android' if ANDROID else ': the groundwork for Android'}. <a href="{u('/features/')}#touch">Touch and mobile layout</a></p></div></div></section>
 <section class="section roadmap-section"><div class="section-head">{eyebrow('Roadmap')}<h2>The order of the ports.</h2></div>{roadmap()}
 <p class="center small muted">There are no release dates yet. New platforms will appear on the <a href="{u('/download/')}">download page</a> and in <a href="{REPO}/releases">GitHub releases</a>.</p></section>
 </div>
 {closing()}'''
-    page('/platforms/', 'Platforms', 'Summit runs on air/OS (x86-64 and ARM64) and Haiku R1/beta6 today. Android, Linux and Windows ports are coming soon.', body, '/platforms/')
+    page('/platforms/', 'Platforms', f'Summit runs on air/OS (x86-64 and ARM64), Haiku{" and Android" if ANDROID else ""} today. {COMING} ports are coming soon.', body, '/platforms/')
 
 
 # ---------------------------------------------------------------- download
@@ -606,12 +615,47 @@ def package_table(rel, arch):
 
 
 def version(rel):
-    a = next(x for x in rel['assets'] if x['package'] == 'summit')
+    a = next(x for x in rel['assets'] if x['package'] in ('summit', 'summit-android'))
     return a['version']
+
+
+APK_FOR = {'universal': 'Every Android 13+ device: phones, tablets, foldables', 'arm64-v8a': 'ARM64 phones and tablets: nearly every device',
+           'x86_64': 'x86-64: emulators and Chromebooks'}
+
+
+def android_card(rel):
+    apks = {a['arch']: a for a in rel['assets'] if a['package'] == 'summit-android'}
+    uni = apks.get('universal')
+    if not uni:
+        return ''
+    sha = f'<details class="sha"><summary>SHA-256</summary><code>{uni["sha256"]}</code></details>' if uni.get('sha256') else ''
+    rows = ''.join(
+        f'<tr><td><a href="{e(a["url"])}">{icon("download", "icon tiny")}<span>{e(a["file"])}</span></a>'
+        + (f'<details class="sha"><summary>SHA-256</summary><code>{a["sha256"]}</code></details>' if a.get('sha256') else '')
+        + f'</td><td>{APK_FOR.get(abi, abi)}</td><td class="num">{size(a["size"])}</td></tr>'
+        for abi, a in sorted(apks.items()) if abi != 'universal')
+    table = (f'<div class="table-wrap"><table class="pkgs"><thead><tr><th scope="col">APK</th><th scope="col">For</th><th scope="col">Size</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div>') if rows else ''
+    cmd = f'adb install {uni["file"]}'
+    return f'''<section class="dl-card" id="android">
+<div class="dl-head"><span class="ficon">{plogo('android')}</span><div><h2>Android</h2><p class="arch">Android 13 or later · ARM64 · x86-64</p></div><span class="badge available">Available</span></div>
+<p>One APK for every phone, tablet and foldable with Android 13 or later. Open it on the device and let the app you opened it from install apps when Android asks. Each new build installs over the one before and keeps your tabs, settings and extensions.</p>
+<p><a class="btn primary" href="{e(uni['url'])}">{icon('download')} Download the APK</a> <span class="small muted">{e(uni['file'])} · {size(uni['size'])}</span></p>{sha}
+<details class="manual"><summary>Smaller APKs for one kind of processor, and installing with adb</summary>
+<p>The universal APK carries the engine for both kinds of processor. These hold one each; most phones and tablets are ARM64.</p>
+{table}<p>From a computer, with USB debugging on:</p>
+<div class="cmd"><pre><code>{e(cmd)}</code></pre><button class="copy" type="button" data-copy="{e(cmd)}" aria-label="Copy the command" hidden>{icon('copy', 'icon tiny')}</button></div></details>
+<p class="small muted">Version {e(version(rel))}, built by CI from <a href="{REPO}/commit/{rel['commit']}"><code>{rel['commit']}</code></a> on {day(rel['published'])} and signed with Summit’s key. <a href="{rel['url']}">All files of this release</a></p></section>
+'''
 
 
 def download():
     air, hk = RELEASES['latest'], RELEASES['latest-haiku']
+    hk_arches = sorted({a['arch'] for a in hk['assets']}, reverse=True)
+    hk_note = {'x86_64': 'For Haiku R1/beta6.',
+               'arm64': 'Haiku has no ARM64 release: these are for its ARM64 nightly, hrev60523 or later, and need nothing from HaikuPorts.'}
+    hk_tabs = ''.join(f'<h4>{"x86-64" if a == "x86_64" else "ARM64"}</h4><p class="small muted">{hk_note.get(a, "")}</p>{package_table(hk, a)}' for a in hk_arches)
+    hk_arch = ' · '.join('x86-64' if a == 'x86_64' else 'ARM64' for a in hk_arches)
     arches = sorted({a['arch'] for a in air['assets']}, reverse=True)
     air_tabs = ''.join(f'<h4>{"x86-64" if a == "x86_64" else "ARM64"}</h4>{package_table(air, a)}' for a in arches)
     soon = ''.join(f'''<article class="dl-soon" id="{p['id']}"><span class="ficon">{plogo(p)}</span><div><h3>{p['name']}</h3>
@@ -630,22 +674,23 @@ def download():
 {air_tabs}<p class="small muted"><a href="{air['url']}">All files of this release</a></p></details></section>
 
 <section class="dl-card" id="haiku">
-<div class="dl-head"><span class="ficon">{plogo('haiku')}</span><div><h2>Haiku R1/beta6</h2><p class="arch">x86-64</p></div><span class="badge available">Available</span></div>
-<p>For a stock Haiku R1/beta6 installation without air/OS’s changes. Download both packages into one folder and install them together; pkgman fetches what they need from HaikuPorts.</p>
+<div class="dl-head"><span class="ficon">{plogo('haiku')}</span><div><h2>Haiku R1/beta6</h2><p class="arch">{hk_arch}</p></div><span class="badge available">Available</span></div>
+<p>For a stock Haiku installation without air/OS’s changes. Download both packages for your machine into one folder and install them together; on x86-64, pkgman fetches what they need from HaikuPorts.</p>
 <div class="cmd"><pre><code>{e(cmd)}</code></pre><button class="copy" type="button" data-copy="{e(cmd)}" aria-label="Copy the command" hidden>{icon('copy', 'icon tiny')}</button></div>
-{package_table(hk, 'x86_64')}
-<p class="small muted">Built from <code>{hk['commit']}</code> on {day(hk['published'])} against the R1/beta6 SDK. <a href="{hk['url']}">All files of this release</a></p></section>
+{hk_tabs}
+<p class="small muted">Built from <code>{hk['commit']}</code> on {day(hk['published'])} against the Haiku SDKs. <a href="{hk['url']}">All files of this release</a></p></section>
 
+{android_card(ANDROID) if ANDROID else ''}
 <h2 class="soon-title">Coming soon</h2>
 <div class="dl-soon-list">{soon}</div>
 <p class="small muted center">Want to help or follow along? The ports will be developed in the open at <a href="{REPO}">airos-works/summit</a>.</p>
 
 <section class="section dl-extra">
 <div class="card"><h3>{icon('code', 'icon tiny')} Build from source</h3><p>The browser, its WebKit engine patches and its tests are on GitHub, with the build scripts CI uses.</p><a class="text-link" href="{u('/developers/')}#source">Build instructions {icon('arrow', 'icon tiny')}</a></div>
-<div class="card"><h3>{icon('shield', 'icon tiny')} Check your download</h3><p>Every package lists its SHA-256 above; compare it with <code>sha256sum</code>. Packages are built only by air/OS CI from public commits.</p></div>
+<div class="card"><h3>{icon('shield', 'icon tiny')} Check your download</h3><p>Every package lists its SHA-256 above; compare it with <code>sha256sum</code>. Packages are built only by Summit’s CI from public commits.</p></div>
 <div class="card"><h3>{icon('spark', 'icon tiny')} Found a problem?</h3><p>Report it with your air/OS release and steps to reproduce, and crash reports if there are any.</p><a class="text-link" href="{ISSUES}">Open an issue {icon('arrow', 'icon tiny')}</a></div>
 </section></div>'''
-    page('/download/', 'Download', 'Download the Summit browser for air/OS (x86-64, ARM64) and Haiku R1/beta6. Android, Linux and Windows versions are coming soon.', body, '/download/')
+    page('/download/', 'Download', f'Download the Summit browser for air/OS (x86-64, ARM64), Haiku (R1/beta6 x86-64, ARM64 nightly){" and Android 13 or later" if ANDROID else ""}. {COMING} versions are coming soon.', body, '/download/')
 
 
 # ---------------------------------------------------------------- developers

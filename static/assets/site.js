@@ -99,8 +99,11 @@
         '<a class="airos-link" href="https://www.haiku-os.org">Haiku</a>: Summit is ready for you below.';
       card = document.getElementById('airos');
     } else if (/Android/i.test(ua)) {
-      message = 'You seem to be on Android: Summit for Android is the next port. Watch GitHub for news.';
       card = document.getElementById('android');
+      // A download card once an Android build is published, a "coming soon" one before.
+      message = card && card.classList.contains('dl-card')
+        ? 'You seem to be on Android: Summit for Android is ready for you below.'
+        : 'You seem to be on Android: Summit for Android is the next port. Watch GitHub for news.';
     } else if (/Windows/i.test(ua)) {
       message = 'You seem to be on Windows: a Windows version is coming after Android and Linux.';
       card = document.getElementById('windows');

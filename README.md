@@ -34,14 +34,18 @@ Pages' A/AAAA records on the apex and `www` as a CNAME to
 ### Download links follow Summit's CI
 
 Summit's CI recreates the rolling `latest` and `latest-haiku` releases on
-every build, and the package file names carry the build's date, so the links
+every air/OS build, and `latest-android` on every Android build, and the package file names carry the build's date, so the links
 of the build before stop working the moment a new one is published. The
 Summit build therefore updates this site itself: after publishing, its
 workflow (airos-ci `.github/workflows/summit.yml`, `summit/update-website.sh`)
 clones this repository, runs `scripts/sync.py --strict --commit <built
 commit>`, builds and checks the site, and pushes `data/releases.json` as
 "Downloads: Summit <commit>" by air/OS CI. That push deploys the site, about
-a minute after the release.
+a minute after the release. Summit's Android workflow (`.github/workflows/android.yml`)
+does the same for `latest-android` with `WEBSITE_RELEASE=latest-android`
+(`sync.py --release latest-android`), committing "Downloads: Summit for
+Android <commit>". Until the first Android release exists the site leaves
+Android out and lists it as coming soon.
 
 It pushes with a deploy key of this repository ("Summit CI: download
 links", write access), whose private half is the secret
@@ -59,7 +63,7 @@ the build reads the releases again.
 | Privacy `/privacy/` | `scripts/privacy_page.py`: the defaults table, one section per protection, the blocker's page-load and Cover Your Tracks measurements, Summit's own connections and the open privacy issues; written from Summit's `browser-privacy.md`, `content-blocker.md`, `fingerprinting.md`, `link-and-network-privacy.md`, `tor-windows.md`, `vpn.md` and `safe-browsing.md`, reviewed against Summit `fc5d3c3` on 5 December 2026 (`REVIEWED`). The Features page's privacy category links to it. |
 | Compatibility `/compatibility/` | `content/compatibility.json`, the same Interop 2026/2025 and html5test.co record airos.works shows (`content/summit.json` there). Update both when Summit is re-measured. |
 | Platforms `/platforms/` | `PLATFORMS` in `build.py`; the air/OS-vs-Haiku table comes from Summit's `docs/haiku-build.md` |
-| Download `/download/` | `data/releases.json`, written by `scripts/sync.py` from the `latest` (air/OS) and `latest-haiku` releases, with each package's SHA-256 from the release notes |
+| Download `/download/` | `data/releases.json`, written by `scripts/sync.py` from the `latest` (air/OS), `latest-haiku` (Haiku x86_64 and arm64) and `latest-android` (APKs) releases, with each file's SHA-256 from the release notes |
 | Developers `/developers/` | `developers()` in `build.py`: developer tools, MCP server, WebDriver, extension APIs, building |
 
 Feature text is written from Summit's README and `docs/` and was reviewed

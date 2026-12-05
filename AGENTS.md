@@ -4,7 +4,11 @@
   Pushing to `main` deploys the live site.
 - Claims about Summit must come from its README or `docs/` (airos-works/summit). Released
   features only; test-build work goes in `next` in `content/features.json`. Link the design note.
-- Android, Linux and Windows are "coming soon" with no dates. Do not promise dates.
+- Android is available once CI has published its rolling `latest-android` release (the
+  `ANDROID` switch in `scripts/build.py` follows `data/releases.json`); Linux and Windows are
+  "coming soon" with no dates. Do not promise dates.
+- `data/releases.json` is written by `scripts/sync.py`; Summit's CI pushes it after every
+  release it publishes (air/OS and Haiku from the air/OS build, Android from the Android build).
 - Keep it static: no frameworks, no third-party scripts, fonts or analytics (`check.py` fails
   on anything loaded from another site).
 - The compatibility numbers mirror airos.works' `content/summit.json`; update both together.
