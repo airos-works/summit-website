@@ -97,10 +97,41 @@
    "id": "privacy",
    "icon": "shield",
    "title": "Privacy and safety",
-   "menu": "Private windows, warnings, passkeys",
-   "text": "Private windows, per-site permissions and warnings about dangerous sites, with the choices close to hand and the data on your own machine.",
-   "screenshot": "summit-private.png",
+   "menu": "Blocker, shields, fingerprinting, Tor",
+   "text": "A built-in ad and tracker blocker, fingerprinting protection, clean links and private windows with Tor, all on from the first start, with the choices close to hand and the data on your own machine.",
    "items": [
+    [
+     "Ad and tracker blocker",
+     "EasyList, EasyPrivacy and uBlock Origin’s lists, built in and compiled into WebKit content rule lists: no extension, nothing measurable on Speedometer, and busy news sites load faster."
+    ],
+    [
+     "Shields for every site",
+     "The shield in the address field counts what was stopped and why, and turns blocking, cross-site cookies, fingerprinting protection or HTTPS only up or down for the site."
+    ],
+    [
+     "Cookie notices and annoyances",
+     "Consent pop-ups are hidden, never answered; social buttons, newsletter pop-ups and chat widgets can go too. Add filter lists, your own rules, or pick an element to block."
+    ],
+    [
+     "Privacy Report",
+     "Trackers and ads blocked, data saved and the most-seen trackers of the last 30 days, kept only on your computer and never for private windows."
+    ],
+    [
+     "Fingerprinting protection",
+     "Canvas, WebGL, WebGPU and audio read-back carry noise of the site and session; fonts, screen, cores and graphics names are values every Summit shares."
+    ],
+    [
+     "Cross-site tracking prevention",
+     "On by default: embedded content from other sites neither sends nor stores its cookies, and Storage Access requests are asked per pair of sites."
+    ],
+    [
+     "Clean links",
+     "Click identifiers removed from links to other sites, tracking redirects and AMP copies skipped, bounce trackers forgotten, and Copy Clean Link."
+    ],
+    [
+     "Network privacy",
+     "Global Privacy Control, caches and connections kept apart per site, secure DNS, proxies per profile or container, and HTTPS tried first."
+    ],
     [
      "Private windows",
      "Nothing you visit is added to history; cookies, site data and caches are forgotten when the last private window closes."
@@ -110,8 +141,12 @@
      "Summit runs its own tor for these windows: each site on its own circuits, onion sites with an onion lock, Onion-Location, the strictest fingerprinting protection, and obfs4, Snowflake or meek bridges where Tor is blocked. Not a replacement for Tor Browser."
     ],
     [
-     "Cross-site tracking prevention",
-     "On by default: embedded content from other sites neither sends nor stores its cookies, and private windows strip click-tracking parameters from the addresses they open."
+     "Forget sites",
+     "Forget This Site… removes one site’s data everywhere; sites can be forgotten when their last tab closes, and chosen data cleared when Summit quits."
+    ],
+    [
+     "Proton VPN in the toolbar",
+     "On air/OS a VPN button drives Proton VPN’s native app: connect, pick a country and see where you exit."
     ],
     [
      "Fraudulent site warnings",
@@ -128,10 +163,6 @@
     [
      "Passwords and passkeys",
      "Saved passwords live in the system key store. Web Authentication passkeys are kept by Summit, with password-manager extensions asked first."
-    ],
-    [
-     "Browsing data controls",
-     "Clear history, the cache, or cookies and site data from Preferences, each asked before anything is removed."
     ]
    ],
    "docs": [
@@ -140,12 +171,24 @@
      "docs/browser-privacy.md"
     ],
     [
+     "Ad and tracker blocker",
+     "docs/content-blocker.md"
+    ],
+    [
+     "Fingerprinting",
+     "docs/fingerprinting.md"
+    ],
+    [
+     "Link and network privacy",
+     "docs/link-and-network-privacy.md"
+    ],
+    [
      "Tor windows",
      "docs/tor-windows.md"
     ],
     [
-     "Tracking prevention",
-     "docs/browser-privacy.md#cross-site-tracking-prevention-141-1-november-2026"
+     "Proton VPN",
+     "docs/vpn.md"
     ],
     [
      "Site warnings",
@@ -155,7 +198,13 @@
      "Passkeys",
      "docs/webauthn-passkeys.md"
     ]
-   ]
+   ],
+   "page": "/privacy/",
+   "screenshots": [
+    "summit-shield.jpg",
+    "summit-private.png"
+   ],
+   "note": "Privacy features reviewed against Summit fc5d3c3 on 5 December 2026."
   },
   {
    "id": "profiles",

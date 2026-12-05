@@ -431,6 +431,25 @@ tbody th{font-weight:550;color:var(--ink)}
 .footer-bottom p{margin:0}.footer-bottom a{color:var(--ink-2)}
 
 /* Responsive */
+/* Privacy page */
+.defaults-section{padding-top:24px}
+.ptable-title{font-size:18px;margin:36px 0 14px}
+.ptable td{color:var(--ink-2)}
+.ptable.defaults td:nth-child(2){font-weight:600;color:var(--teal);white-space:nowrap}
+.ptable.defaults td:nth-child(3){color:var(--muted)}
+.ptable tr.sum th,.ptable tr.sum td{font-weight:650;color:var(--ink);background:var(--bg-2)}
+.fsection .table-wrap+.small{margin-top:12px}
+.fmore{margin:20px 0 0}
+.issue-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.issue-list li{padding:12px 16px;border-radius:12px;border:1px dashed var(--line-2);color:var(--ink-2);font-size:15px}
+.issue-list a{font-family:var(--mono);font-size:13.5px;margin-right:8px}
+@media (max-width:620px){
+  .ptable.defaults thead{display:none}
+  .ptable.defaults tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line)}
+  .ptable.defaults tbody tr:last-child{border-bottom:0}
+  .ptable.defaults th,.ptable.defaults td{border-bottom:0}
+  .ptable.defaults td:nth-child(3){grid-column:1/-1;padding-top:0;font-size:13.5px}
+}
 @media (max-width:1080px){
   .main-nav{display:none}
   .mobile-nav{display:block}

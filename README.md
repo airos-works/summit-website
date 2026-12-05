@@ -56,6 +56,7 @@ the build reads the releases again.
 | --- | --- |
 | Home `/` | `scripts/build.py` `home()`; figures from `content/compatibility.json` |
 | Features `/features/` | `content/features.json`: one category per section, each linking its design notes in the Summit repository; `next` lists work in development |
+| Privacy `/privacy/` | `scripts/privacy_page.py`: the defaults table, one section per protection, the blocker's page-load and Cover Your Tracks measurements, Summit's own connections and the open privacy issues; written from Summit's `browser-privacy.md`, `content-blocker.md`, `fingerprinting.md`, `link-and-network-privacy.md`, `tor-windows.md`, `vpn.md` and `safe-browsing.md`, reviewed against Summit `fc5d3c3` on 5 December 2026 (`REVIEWED`). The Features page's privacy category links to it. |
 | Compatibility `/compatibility/` | `content/compatibility.json`, the same Interop 2026/2025 and html5test.co record airos.works shows (`content/summit.json` there). Update both when Summit is re-measured. |
 | Platforms `/platforms/` | `PLATFORMS` in `build.py`; the air/OS-vs-Haiku table comes from Summit's `docs/haiku-build.md` |
 | Download `/download/` | `data/releases.json`, written by `scripts/sync.py` from the `latest` (air/OS) and `latest-haiku` releases, with each package's SHA-256 from the release notes |
@@ -107,5 +108,10 @@ closing call to action.
 
 Screenshots in `static/assets/screenshots/` are real captures of Summit on
 air/OS. `summit-hero.png` and `summit-update.png` were taken on the X399 on
-28 November 2026 (Summit 0.1.0~git20261125.2217, a clean profile); the rest
+28 November 2026 (Summit 0.1.0~git20261125.2217, a clean profile).
+`summit-shield.jpg` (the shield panel on allrecipes.com) and
+`summit-privacy-report.png` were taken on the X399 on 5 December 2026 with a
+Summit test build of main of 3 December (shields, blocker, link and network
+privacy) and a throwaway profile that visited only allrecipes.com and a
+few news, speed-test and weather sites; the rest
 come from airos.works and Summit's `docs/screenshots/`.

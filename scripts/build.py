@@ -13,8 +13,12 @@ import json
 import os
 import re
 import shutil
+import sys
 from datetime import datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import privacy_page  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
@@ -90,6 +94,15 @@ ICONS = {
     'moon': '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     'copy': '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
     'spark': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    'link': '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+    'globe': '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/>',
+    'fingerprint': '<path d="M6.5 18.5c1-1.8 1.5-4 1.5-6.5a4 4 0 0 1 8 0c0 1.5-.1 3-.4 4.4"/><path d="M12 12c0 3.4-.8 6.3-2.3 8.5"/><path d="M4.5 9.5A8 8 0 0 1 19.6 9M19.9 13c-.1 2.6-.6 5-1.5 7"/>',
+    'lock': '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+    'trash': '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',
+    'onion': '<path d="M12 3.5c-1 2.4-6.5 5-6.5 10a6.5 6.5 0 0 0 13 0c0-5-5.5-7.6-6.5-10z"/><path d="M12 8c-.8 1.6-3.5 3.5-3.5 6a3.5 3.5 0 0 0 7 0c0-2.5-2.7-4.4-3.5-6z"/>',
+    'chart': '<path d="M4 20V11M10 20V5M16 20v-7M2.5 20.5h19"/>',
+    'cookie': '<path d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 4 4 3 3 0 0 0 5 5z"/><circle cx="9" cy="10" r=".9"/><circle cx="14.5" cy="15" r=".9"/><circle cx="8.5" cy="15.5" r=".9"/>',
+    'alert': '<path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/>',
 }
 
 GITHUB = ('<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 '
@@ -153,7 +166,14 @@ def platform_strip():
 
 # ---------------------------------------------------------------- layout
 
-NAV = [('/features/', 'Features'), ('/compatibility/', 'Compatibility'), ('/platforms/', 'Platforms'), ('/developers/', 'Developers')]
+NAV = [('/features/', 'Features'), ('/privacy/', 'Privacy'), ('/compatibility/', 'Compatibility'), ('/platforms/', 'Platforms'), ('/developers/', 'Developers')]
+
+PRIV_MENU = [
+    ('/privacy/#blocker', 'Ad and tracker blocker', 'Built in, with shields for every site'),
+    ('/privacy/#fingerprinting', 'Fingerprinting protection', 'The same machine, a different answer per site'),
+    ('/privacy/#links', 'Clean links and network', 'Tracking parameters, GPC, secure DNS'),
+    ('/privacy/#tor', 'Private windows with Tor', 'Onion sites, bridges, circuits per site'),
+]
 
 DEV_MENU = [
     ('/developers/#inspector', 'Developer tools', 'Elements, Console, Network, Storage'),
@@ -168,6 +188,8 @@ def header(active):
         f'<a href="{u("/features/")}#{c["id"]}"><span class="mi">{icon(c["icon"])}</span>'
         f'<span><strong>{e(c["title"])}</strong><small>{e(c["menu"])}</small></span></a>' for c in CATS)
     dev = ''.join(f'<a href="{u(p)}"><span><strong>{t}</strong><small>{s}</small></span></a>' for p, t, s in DEV_MENU)
+    priv = ''.join(f'<a href="{u(p)}"><span><strong>{t}</strong><small>{s}</small></span></a>' for p, t, s in PRIV_MENU)
+    priv += f'<a href="{u("/privacy/")}"><span><strong>Everything Summit protects {icon("arrow", "icon tiny")}</strong><small>Defaults, measurements, what is next</small></span></a>'
     dev += f'<a href="{REPO}/tree/main/docs"><span><strong>Documentation {icon("external", "icon tiny")}</strong><small>Design notes on GitHub</small></span></a>'
 
     def item(path, label):
@@ -176,6 +198,7 @@ def header(active):
 
     nav = (f'<div class="nav-menu">{item("/features/", "Features")}<div class="dropdown mega" role="group" aria-label="Features">'
            f'<div class="mega-grid">{mega}</div><a class="mega-all" href="{u("/features/")}">Every feature {icon("arrow", "icon tiny")}</a></div></div>'
+           + f'<div class="nav-menu">{item("/privacy/", "Privacy")}<div class="dropdown" role="group" aria-label="Privacy">{priv}</div></div>'
            + item('/compatibility/', 'Compatibility') + item('/platforms/', 'Platforms')
            + f'<div class="nav-menu">{item("/developers/", "Developers")}<div class="dropdown" role="group" aria-label="Developers">{dev}</div></div>')
     mobile = ''.join(f'<a href="{u(p)}">{t}</a>' for p, t in NAV + [('/download/', 'Download')])
@@ -193,7 +216,7 @@ def header(active):
 
 def footer():
     cols = [
-        ('Product', [(u('/features/'), 'Features'), (u('/compatibility/'), 'Compatibility'), (u('/platforms/'), 'Platforms'), (u('/download/'), 'Download')]),
+        ('Product', [(u('/features/'), 'Features'), (u('/privacy/'), 'Privacy'), (u('/compatibility/'), 'Compatibility'), (u('/platforms/'), 'Platforms'), (u('/download/'), 'Download')]),
         ('Developers', [(u('/developers/'), 'Developer tools'), (REPO, 'Source code'), (REPO + '/tree/main/docs', 'Documentation'), (REPO + '/releases', 'Releases')]),
         ('Community', [(ISSUES, 'Report an issue'), (REDDIT, 'r/air_os on Reddit'), (AIROS, 'airos.works')]),
     ]
@@ -344,6 +367,8 @@ ALTS = {
     'summit-firefox-addon.png': 'Summit on Firefox Add-ons, with its install card for Bitwarden at the top of the page',
     'summit-extensions.png': 'Summit’s extensions manager listing 1Password, uBlock Origin, SponsorBlock and JSON Viewer Pro',
     'summit-private.png': 'A private window’s start page explaining what Summit forgets and keeps',
+    'summit-shield.jpg': 'Summit’s shield panel open on allrecipes.com: 29 requests blocked on the page, listed by site with the filter list that stopped each',
+    'summit-privacy-report.png': 'Summit’s Privacy Report: trackers and ads blocked, data saved and the most-seen trackers of the last 30 days',
     'summit-reader.png': 'An article in Summit’s Reader mode',
     'picture-in-picture.jpg': 'A video playing in Summit’s floating Picture in Picture window, with its controller',
     'summit-webgl.jpg': 'The WebGL Aquarium demo running in Summit',
@@ -358,16 +383,17 @@ ALTS = {
 def home():
     y26, h5 = interop(2026), COMPAT['html5test']
     summit_h5 = next(r['score'] for r in h5['results'] if r.get('summit'))
-    cards = ''.join(f'''<a class="fcard" href="{u('/features/')}#{c['id']}"><span class="ficon">{icon(c['icon'])}</span>
+    cards = ''.join(f'''<a class="fcard" href="{u(c['page']) if c.get('page') else u('/features/') + '#' + c['id']}"><span class="ficon">{icon(c['icon'])}</span>
 <h3>{e(c['title'])}</h3><p>{e(c['text'].split('. ')[0].rstrip('.'))}.</p><span class="more">Learn more {icon('arrow', 'icon tiny')}</span></a>''' for c in CATS if c['id'] not in ('profiles', 'updates', 'touch'))
     cards += f'''<a class="fcard all" href="{u('/features/')}"><span class="ficon">{icon('spark')}</span><h3>And much more</h3>
 <p>Profiles and containers, touch layouts, in-browser updates, colour emoji, native form pickers, caret browsing…</p><span class="more">Every feature {icon('arrow', 'icon tiny')}</span></a>'''
 
     def showcase(n, cat, title, text, points, image, extra=''):
+        more = u(CAT[cat]['page']) if CAT[cat].get('page') else f"{u('/features/')}#{cat}"
         items = ''.join(f'<li>{icon("check", "icon tiny")}<span>{p}</span></li>' for p in points)
         return f'''<article class="showcase">
 <div class="showcase-text"><p class="count">({n:02d}/03)</p><h3>{title}</h3><p>{text}</p><ul class="checks">{items}</ul>{extra}
-<a class="text-link" href="{u('/features/')}#{cat}">Learn more {icon('arrow', 'icon tiny')}</a></div>
+<a class="text-link" href="{more}">Learn more {icon('arrow', 'icon tiny')}</a></div>
 <div class="showcase-media">{shot(image, ALTS[image], 'frame')}</div></article>'''
 
     body = f'''<section class="hero">
@@ -375,7 +401,7 @@ def home():
 <div class="wrap hero-inner">
 <a class="announce" href="{u('/compatibility/')}"><span class="dot"></span><span>Interop 2026: <strong>{y26['summit']:.2f}%</strong></span><span class="announce-cta">See the results {icon('arrow', 'icon tiny')}</span></a>
 <h1>The modern web,<br><span class="grad">natively.</span></h1>
-<p class="lead">Summit is a fast, multiprocess WebKit browser built natively for air/OS and Haiku, with Chrome and Firefox extensions, GPU rendering, private browsing and real developer tools. Android, Linux and Windows are on the way.</p>
+<p class="lead">Summit is a fast, multiprocess WebKit browser built natively for air/OS and Haiku, with Chrome and Firefox extensions, GPU rendering, built-in tracker blocking and real developer tools. Android, Linux and Windows are on the way.</p>
 <div class="actions"><a class="btn primary" href="{u('/download/')}">{icon('download')} Download Summit</a>
 <a class="btn ghost" href="{REPO}">{GITHUB} View on GitHub</a></div>
 <p class="hero-note">Free and open source · Included in every air/OS image</p>
@@ -406,8 +432,8 @@ def home():
 <div class="section-head">{eyebrow('A closer look')}<h2>Bring your tools. Keep your privacy.<br><span class="muted">See what every page is doing.</span></h2></div>
 {showcase(1, 'extensions', 'Your extensions, from both stores', 'Open an add-on on the Chrome Web Store or Firefox Add-ons and Summit offers to install it right on the page, after showing exactly what it may access.',
           ['uBlock Origin and Dark Reader pass native runtime suites', '1Password sign-in, inline filling and passkeys verified', 'Toolbar buttons, badges and popups, restored across restarts'], 'summit-firefox-addon.png')}
-{showcase(2, 'privacy', 'Private by default where it counts', 'Cross-site tracking prevention is on from the start. Private windows forget everything when they close, and dangerous sites are checked against lists kept on your own machine.',
-          ['Third-party cookies blocked; Storage Access asked per site', 'Phishing and malware warnings, checked locally', 'Passwords in the system key store; passkeys built in'], 'summit-private.png')}
+{showcase(2, 'privacy', 'Private by default, from the first start', 'A built-in ad and tracker blocker, fingerprinting protection and clean links are on before you change a setting. The shield shows what every page tried, and the Privacy Report what was stopped, kept on your own machine.',
+          ['EasyList and EasyPrivacy built in, with shields for every site', 'Fingerprinting noise per site; tracking parameters stripped from links', 'Private windows, and private windows with Tor'], 'summit-shield.jpg')}
 {showcase(3, 'developers', 'Developer tools that go deep', 'A full inspector, WebDriver automation, and a built-in MCP server so AI debugging tools can look at tabs, processes, memory and rendering.',
           ['Elements, Console, Network and Storage panels', 'summitdriver for Selenium and WebdriverIO', 'MCP server for tools such as Claude Code, off by default'], 'summit-devtools.png',
           f'<pre class="code"><code><span class="c"># automate Summit like Safari</span>\nsummitdriver --port=4444</code></pre>')}
@@ -456,10 +482,11 @@ def features():
         media = ''.join(shot(s, ALTS[s], 'frame') for s in shots)
         note = f'<p class="note">{e(c["note"])}</p>' if c.get('note') else ''
         docs = ' '.join(f'<a href="{doc(p)}">{e(t)}</a>' for t, p in c['docs'])
+        more = f'<p class="fmore"><a class="text-link" href="{u(c["page"])}">Everything about {e(c["title"].split(" ")[0].lower())} in Summit {icon("arrow", "icon tiny")}</a></p>' if c.get('page') else ''
         sections.append(f'''<section class="fsection{' has-media' if media else ''}" id="{c['id']}">
 <div class="fsection-head"><span class="ficon">{icon(c['icon'])}</span><div><h2>{e(c['title'])}</h2><p class="lead">{e(c['text'])}</p></div></div>
 {f'<div class="fmedia{" two" if len(shots) > 1 else ""}">{media}</div>' if media else ''}
-<ul class="fitems">{items}</ul>{note}
+<ul class="fitems">{items}</ul>{note}{more}
 <p class="fdocs"><span>Design notes</span>{docs}</p></section>''')
     nxt = ''.join(f'<li><h4>{e(t)}</h4><p>{e(d)}</p></li>' for t, d in FEATURES['next'])
     body = f'''<section class="page-hero"><div class="wrap">
@@ -704,6 +731,7 @@ def main():
     platforms()
     download()
     developers()
+    privacy_page.build(sys.modules[__name__])
     not_found()
     sitemap()
     print(f'built {len(PAGES) + 1} pages into {DIST}')
