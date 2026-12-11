@@ -106,11 +106,11 @@
     ],
     [
      "Shields for every site",
-     "The shield in the address field counts what was stopped and why, and turns blocking, cross-site cookies, fingerprinting protection or HTTPS only up or down for the site."
+     "The shield in the address field counts what was stopped and what scripts read to tell machines apart, and turns blocking, cross-site cookies, fingerprinting protection, HTTPS only or hardened mode up or down for the site."
     ],
     [
      "Cookie notices and annoyances",
-     "Consent pop-ups are hidden, never answered; social buttons, newsletter pop-ups and chat widgets can go too. Add filter lists, your own rules, or pick an element to block."
+     "Consent pop-ups are hidden, never answered; social buttons, newsletter pop-ups and chat widgets can go too. Other sites’ video players and social posts wait behind a placeholder until you click. Add filter lists, your own rules, or pick an element to block."
     ],
     [
      "Privacy Report",
@@ -118,7 +118,7 @@
     ],
     [
      "Fingerprinting protection",
-     "Canvas, WebGL, WebGPU and audio read-back carry noise of the site and session; fonts, screen, cores and graphics names are values every Summit shares."
+     "Canvas, WebGL, WebGPU and audio read-back carry noise of the site and session; fonts, screen, cores, graphics names and limits are values every Summit shares."
     ],
     [
      "Cross-site tracking prevention",
@@ -126,15 +126,19 @@
     ],
     [
      "Clean links",
-     "Click identifiers removed from links to other sites, tracking redirects and AMP copies skipped, bounce trackers forgotten, and Copy Clean Link."
+     "Click identifiers removed from links to other sites, tracking redirects and AMP copies skipped, referrers cut to the origin, no link pings or ad attribution, bounce trackers forgotten, and Copy Clean Link."
     ],
     [
      "Network privacy",
-     "Global Privacy Control, caches and connections kept apart per site, secure DNS, proxies per profile or container, and HTTPS tried first."
+     "Global Privacy Control, caches and connections kept apart per site, secure DNS, proxies and PAC scripts per profile or container, WebRTC without your local addresses, and a question before a site reaches your local network."
     ],
     [
      "Private windows",
-     "Nothing you visit is added to history; cookies, site data and caches are forgotten when the last private window closes."
+     "Nothing you visit is added to history, every protection stays up, and cookies, site data and caches are forgotten when the last private window closes. Private windows lock when the screen saver starts."
+    ],
+    [
+     "Off-the-record visits",
+     "Sites such as help lines ask to be visited off the record: one tab, nothing recorded, its cookies and data gone when the tab leaves the site."
     ],
     [
      "Private windows with Tor",
@@ -154,15 +158,19 @@
     ],
     [
      "Site permissions",
-     "Camera, microphone, location, notifications and devices are asked per site, and every decision can be changed in Preferences."
+     "Camera, microphone, location, notifications and devices are asked per site, for this visit, a day, a week or always, and every decision can be changed in Preferences."
     ],
     [
-     "Certificates you can read",
-     "Clear warnings for broken or untrusted certificates, and connection details for every page."
+     "Secure connections",
+     "HTTPS tried first or required, http pages marked Not secure, sites that require HTTPS never loaded without it, Certificate Transparency checked, and certificate exceptions that expire after a week."
     ],
     [
      "Passwords and passkeys",
-     "Saved passwords live in the system key store. Web Authentication passkeys are kept by Summit, with password-manager extensions asked first."
+     "Saved passwords, cards and passkeys are encrypted in the system key store, with an optional primary password, a fingerprint before they are shown, and a password health check."
+    ],
+    [
+     "Extension site access",
+     "Choose which sites each extension may read, for good, for a day or on click; store signatures required, and known malicious extensions turned off."
     ]
    ],
    "docs": [
@@ -187,12 +195,20 @@
      "docs/tor-windows.md"
     ],
     [
+     "Off the record",
+     "docs/off-the-record.md"
+    ],
+    [
      "Proton VPN",
      "docs/vpn.md"
     ],
     [
      "Site warnings",
      "docs/safe-browsing.md"
+    ],
+    [
+     "Saved passwords",
+     "docs/saved-passwords.md"
     ],
     [
      "Passkeys",
@@ -204,7 +220,7 @@
     "summit-shield.jpg",
     "summit-private.png"
    ],
-   "note": "Privacy features reviewed against Summit fc5d3c3 on 5 December 2026."
+   "note": "Privacy features reviewed against Summit 5b9c5c2 on 11 December 2026."
   },
   {
    "id": "profiles",
