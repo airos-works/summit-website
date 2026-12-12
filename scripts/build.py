@@ -681,8 +681,8 @@ def windows_card(rel):
 def download():
     air, hk = RELEASES['latest'], RELEASES['latest-haiku']
     hk_arches = sorted({a['arch'] for a in hk['assets']}, reverse=True)
-    hk_note = {'x86_64': 'For Haiku R1/beta6.',
-               'arm64': 'Haiku has no ARM64 release: these are for its ARM64 nightly, hrev60523 or later, and need nothing from HaikuPorts.'}
+    hk_note = {'x86_64': 'For Haiku R1/beta6 or later.',
+               'arm64': 'Haiku has no ARM64 release: these are for its ARM64 nightly, and need nothing from HaikuPorts.'}
     hk_tabs = ''.join(f'<h4>{"x86-64" if a == "x86_64" else "ARM64"}</h4><p class="small muted">{hk_note.get(a, "")}</p>{package_table(hk, a)}' for a in hk_arches)
     hk_arch = ' · '.join('x86-64' if a == 'x86_64' else 'ARM64' for a in hk_arches)
     arches = sorted({a['arch'] for a in air['assets']}, reverse=True)
@@ -705,6 +705,7 @@ def download():
 <section class="dl-card" id="haiku">
 <div class="dl-head"><span class="ficon">{plogo('haiku')}</span><div><h2>Haiku R1/beta6</h2><p class="arch">{hk_arch}</p></div><span class="badge available">Available</span></div>
 <p>For a stock Haiku installation without air/OS’s changes. Download both packages for your machine into one folder and install them together; on x86-64, pkgman fetches what they need from HaikuPorts.</p>
+<p>The packages need Haiku R1/beta6 or later (<code>haiku &gt;= r1~beta6</code>), not one particular revision, so they also install on Haiku’s nightlies and on other systems built on Haiku.</p>
 <div class="cmd"><pre><code>{e(cmd)}</code></pre><button class="copy" type="button" data-copy="{e(cmd)}" aria-label="Copy the command" hidden>{icon('copy', 'icon tiny')}</button></div>
 {hk_tabs}
 <p class="small muted">Built from <code>{hk['commit']}</code> on {day(hk['published'])} against the Haiku SDKs. <a href="{hk['url']}">All files of this release</a></p></section>
