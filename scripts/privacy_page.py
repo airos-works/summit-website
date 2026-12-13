@@ -2,12 +2,16 @@
 content-blocker.md, fingerprinting.md, link-and-network-privacy.md,
 certificate-warnings.md, off-the-record.md, tor-windows.md, vpn.md,
 saved-passwords.md, webauthn-passkeys.md, extensions.md, safe-browsing.md,
-site-permissions.md, modern-downloads.md and hardening.md, and from
-src/core/OwnConnections.h, as released in Summit 5b9c5c2a (11 December 2026,
-the "latest" air/OS and Haiku packages). Text here is HTML: escape nothing
-twice."""
+site-permissions.md, modern-downloads.md, hardening.md, clipboard-and-drag.md,
+updates.md and webgpu.md, and from src/core/OwnConnections.h, as released in
+Summit 4e8b43f6 (13 December 2026, the "latest" air/OS and Haiku packages).
+The Summit for Android section is from docs/android.md, content-blocker.md and
+fingerprinting.md as released in the Android build of 21570bd6 (12 December
+2026, "latest-android"). Linux is not described: the website calls it coming
+soon. Text here is HTML: escape nothing twice."""
 
-REVIEWED = ('5b9c5c2', '2026-12-11')
+REVIEWED = ('4e8b43f', '2026-12-13')
+ANDROID_REVIEWED = '21570bd'
 
 # On from the first start: (protection, default, where it is changed)
 DEFAULTS = [
@@ -29,6 +33,7 @@ DEFAULTS = [
     ('HTTPS tried first', 'On', 'Preferences › Privacy › Always use HTTPS, or per site in the shield'),
     ('Sites that require HTTPS never loaded over http (HSTS, with a preload list)', 'On', 'Built in'),
     ('Certificate Transparency and TLS 1.2 or later required', 'On', 'Built in'),
+    ('The site’s name encrypted in the TLS hello (ECH), where the site offers it', 'With secure DNS', 'Preferences › Network'),
     ('Certificate exceptions expire after a week', 'On', 'Built in; Forget This Site removes them sooner'),
     ('Camera, microphone and location answers last this visit', 'This visit', 'The question’s Remember menu, or Preferences › Site Permissions'),
     ('Private windows keep every protection up', 'On', 'Built in'),
@@ -133,18 +138,21 @@ SECTIONS = [
                 'reads either noisy, so the same computer answers differently on every site and in every session, or the same on every Summit. '
                 'Brave’s approach for read-back, Safari’s for plain values, built on WebKit’s advanced privacy protections.',
         'items': [
-            ('Noise per site and session', 'Canvas, WebGL, WebGPU and Web Audio read-back change by a few values in a thousand, keyed to the site '
-             'and the session: steady across reloads and tabs, different on another site, after a restart and in a private window. Every way '
-             'of reading back gets it, in any WebGL format or buffer and any WebGPU texture format.'),
-            ('Values every Summit shares', 'Fonts limited to the system’s Noto families, eight processor cores, the window as the screen, one '
-             'language, the voices of your language, generic WebGL and WebGPU names, a fixed set of WebGL extensions, WebGL and WebGPU limits '
-             'rounded to common values, a 48 kHz audio rate, and sensor readings rounded.'),
+            ('Noise per site and session', 'Canvas, WebGL, WebGPU and Web Audio read-back change by a few values in a thousand, and text '
+             'measurements by a 64th of a pixel or two, keyed to the site and the session: steady across reloads and tabs, different on another '
+             'site, after a restart and in a private window. Every way of reading back gets it, in any WebGL format or buffer and any WebGPU texture format, and the page’s '
+             'dedicated, shared and service workers read the same values as the page.'),
+            ('Values every Summit shares', 'Fonts limited to the system’s Noto families, with common names such as Arial and Helvetica drawn in '
+             'the Noto family they look like, and system fonts at their defaults whatever you chose in Appearance; eight processor cores, the '
+             'window as the screen (in frames too), one language, the voices of your language, generic WebGL and WebGPU names, a fixed set of '
+             'WebGL extensions, WebGL and WebGPU limits rounded to common values, a 48 kHz audio rate, and sensor readings rounded.'),
             ('Fingerprinting scripts cut off', 'Scripts from known commercial fingerprinting services get a fixed canvas, no voices, origin-only '
              'referrers and addresses without tracking parameters. Anti-fraud and bot defence, which banks and shops rely on, are left alone.'),
             ('What scripts read, in the shield', 'The shield panel lists which script sites read the canvas, WebGL, audio, voices or the processor '
              'count, and marks one that reads three or more “like fingerprinting”. The Privacy Report counts them.'),
             ('Blend in', 'Off by default, under the protection switch: protected pages get Safari’s user agent on macOS instead of Summit’s, which '
-             'names Haiku, and Haiku’s keys reach them as a Mac’s. Tor windows always blend in.'),
+             'names Haiku, and every page sees English (en-US) as the only language, as in Tor windows. Haiku’s keys reach a page that is told '
+             '“Mac” as a Mac’s. Tor windows always blend in.'),
             ('Pages look the same', 'The noise is below what an eye or ear can notice, small reads a page makes of its own drawing (picking under '
              'the pointer) come back exact, and Speedometer 3.1 does not change. Turn it off for one site in the shield panel or in Preferences.'),
         ],
@@ -195,7 +203,8 @@ SECTIONS = [
              'calls go through relays over the proxy, so the relay sees the proxy’s address.'),
             ('Your local network asked about', 'A public site that connects to a device on your local network, or to a program on this computer, '
              'is held until you answer, and the answer is kept per site. The check uses the address actually reached, so a public name that '
-             'points to a local address does not get round it.'),
+             'points to a local address does not get round it, and nothing is sent before you answer, WebSockets included. A public site’s '
+             'service workers and shared workers reach it only if the site already may, since a worker has no page to ask in.'),
             ('Preloading on your terms', 'One switch in Preferences › Privacy, Preload pages and connect to sites ahead of time, covers prefetching, preconnecting, DNS '
              'prefetching and speculation rules. Private windows and Aggressive blocking never preload.'),
             ('Changes of network noticed', 'When the route changes, for a VPN or anything else, new loads never reuse a connection or a DNS answer '
@@ -220,6 +229,10 @@ SECTIONS = [
             ('Certificate Transparency', 'A certificate must have been publicly logged, as Chrome requires. The log list ships with Summit and is '
              'never fetched. TLS 1.2 or later is required, RSA key exchange and CBC-SHA1 suites are refused, and a stapled answer saying a certificate was revoked '
              'stops the connection. Summit never asks a certificate authority about the sites you visit.'),
+            ('The site’s name encrypted', 'With secure DNS, a site that publishes an Encrypted Client Hello key gets the name of the site only '
+             'inside the encrypted hello, so your network sees the hosting provider’s public name instead. Other sites get a stand-in ECH '
+             'extension, as Chrome and Firefox send, so that real ECH does not stand out. Not with your network’s own DNS, nor in Tor windows, '
+             'where the Tor exit looks names up.'),
             ('Exceptions that expire', 'Visit Anyway trusts that one certificate for a week, and in a private or Tor window only until the window '
              'closes. Forget This Site removes it sooner.'),
             ('An address you can read', 'Clear warnings for broken or untrusted certificates and connection details for every page. The address '
@@ -266,7 +279,7 @@ SECTIONS = [
         'id': 'tor', 'icon': 'onion', 'title': 'Private windows with Tor',
         'lead': 'File › New Private Window with Tor opens a private window whose traffic goes through Tor, as Brave’s do. Summit runs its own '
                 'tor for these windows, downloaded the first time you open one: the <code>summit_tor</code> package of the same release, its '
-                'checksum verified, installed with pkgman and updated with Summit. Summit for Android has Tor tabs.',
+                'signature and checksum verified, installed with pkgman and updated with Summit. Summit for Android has Tor tabs.',
         'items': [
             ('Each site on its own circuits', 'Requests carry their top-level site to tor, so different sites travel different circuits. '
              'New Tor Connection for This Site gives the current one fresh circuits.'),
@@ -359,22 +372,63 @@ SECTIONS = [
             ('Downloads checked', 'A page’s second download without a click waits until you allow it, a program or script asks before it opens, '
              'names that hide their real ending are cleaned, and each file records where it came from (Preferences › Browsing › Downloads).'),
             ('Hardened mode', 'For one site from its shield, or for every site: pages run without the JIT, WebAssembly, WebGL, WebGPU, Web Audio, '
-             'WebRTC and more, as in Safari’s Lockdown Mode. Tor windows always have it.'),
-            ('USB, HID and Bluetooth', 'Preferences › Privacy can take WebUSB, WebHID and Web Bluetooth away from websites altogether; private and '
-             'Tor windows never have them.'),
+             'WebRTC and more, as in Safari’s Lockdown Mode. Tor windows always have it. WebGPU is off for every site anyway: pages would drive '
+             'the graphics driver directly.'),
+            ('USB, HID and Bluetooth', 'Preferences › Privacy can take WebUSB, WebHID and Web Bluetooth away from websites altogether. In private '
+             'windows pages see them as in a normal window, so their absence does not give the window away, but reach no device; Tor windows '
+             'never have them.'),
+            ('The clipboard kept from pages', 'Web pages never open the system clipboard themselves. Summit hands a page’s process what you '
+             'copied only for a few seconds after you typed, clicked or chose Paste in one of its pages, so even a page that took over its process '
+             'cannot read a password you copied elsewhere while you are not using it.'),
             ('Location, explained first', 'A site you allow to know your location gets it from BeaconDB, the open successor of Mozilla Location '
              'Service, from nearby Wi-Fi networks. The question says so before you answer.'),
             ('Crash reports only if you send them', 'A crashed tab offers Send Report…, which fills in a GitHub issue form; nothing is filed until '
              'you submit it. Addresses of private and Tor pages never reach the logs or a report.'),
         ],
         'docs': [('Site warnings', 'docs/safe-browsing.md'), ('Site permissions', 'docs/site-permissions.md'), ('Downloads', 'docs/modern-downloads.md'),
-                 ('Hardened mode', 'docs/hardening.md#hardened-mode-456'), ('Crash reports', 'docs/crash-reports.md')],
+                 ('Hardened mode', 'docs/hardening.md#hardened-mode-456'),
+                 ('Clipboard', 'docs/clipboard-and-drag.md#the-clipboard-belongs-to-the-ui-process-453'), ('Crash reports', 'docs/crash-reports.md')],
+    },
+    {
+        'id': 'android', 'icon': 'phone', 'title': 'Summit for Android',
+        'lead': 'Summit for Android has the same blocker and fingerprinting protection as air/OS, from the same code, and Tor tabs. Its '
+                'other protections:',
+        'items': [
+            ('The blocker and the shield', 'The same lists and levels, click-to-load placeholders and trackers behind a site’s own names '
+             'uncovered. The shield in the address field shows what was stopped, and per site turns fingerprinting protection, link cleaning, '
+             'scripts and hardened mode on or off, sets Only HTTPS and Stay signed in, and forgets the site.'),
+            ('Stricter private tabs', 'Tracking prevention, fingerprinting protection and the blocker (Standard at least) stay on whatever a '
+             'site’s choices, and of the saved permissions only refusals apply. No screenshots and no picture in Recents, a keyboard asked not '
+             'to learn, and if you choose, the device’s unlock before they show again after you leave Summit.'),
+            ('Hardened mode', 'For one site from its shield, or for every site in Settings › Privacy: pages run without the JIT, WebAssembly, '
+             'WebGL, Web Audio and the rest, as on air/OS.'),
+            ('Clean links and HTTPS', 'Tracking parameters removed and tracking redirects and AMP pages skipped, with Brave’s lists; Copy Clean '
+             'Link and Share give the clean address. Settings › Always use HTTPS, or Only HTTPS for one site. Global Privacy Control is sent.'),
+            ('Forgetting', 'Clear Browsing Data for the last hour up to all time, clearing when Summit quits (Quit in the menu, or swiping it out '
+             'of the recent apps), sites that pages only bounce through forgotten an hour later, and Forget This Site….'),
+            ('Permissions and preloading', 'Camera, microphone and location answers last this visit unless you choose a day, a week or always, '
+             'and Settings › Site Permissions lists every answer. One switch turns preloading off; private tabs never preload, and link pings '
+             'are never sent.'),
+            ('Privacy Report', 'Trackers and ads blocked, cross-site cookies refused, HTTPS upgrades and tracking parameters removed, for 30 days, '
+             'kept on the phone, with a card on new tabs.'),
+            ('Off the record', 'A site on Brave’s Request-OTR list, such as a help line, offers to open in a private tab instead.'),
+            ('The connection', 'Secure DNS as on air/OS, and the network’s proxy or your own (HTTP, HTTPS or SOCKS 5). No TLS session is '
+             'resumed, so a session ticket cannot link your visits, and WebRTC hides the phone’s local addresses. Pages trust the authorities '
+             'Android trusts, not ones you installed unless you say so.'),
+            ('Passwords by your autofill service', '1Password, Bitwarden, Google Password Manager or another autofill service fills and saves '
+             'sign-ins, and page scripts cannot see what it fills. Nothing typed in private and Tor tabs is offered for saving.'),
+        ],
+        'docs': [('Android privacy', 'docs/android.md#privacy-and-security-december-2026-audit'),
+                 ('Blocker on Android', 'docs/content-blocker.md#on-android-346'), ('Fingerprinting on Android', 'docs/fingerprinting.md#android-350')],
+        'note': 'Not on Android yet: Blend in, containers, Block Element, the question before a site reaches your local network, and passkeys '
+                '(see Not done yet below).',
     },
 ]
 
 # src/core/OwnConnections.h of the reviewed release (Preferences › Privacy shows the same list).
 OWN_CONNECTIONS = [
-    ('Summit updates', 'api.github.com, then github.com for the download: 2 to 60 minutes after starting, then once a day. Off in Preferences › General.'),
+    ('Summit updates', 'api.github.com, then github.com for the download: 2 to 60 minutes after starting, then once a day. A release is '
+     'installed only if it carries the signature of Summit’s release key, which is not kept on GitHub. Off in Preferences › General.'),
     ('Extension updates', 'clients2.google.com and addons.mozilla.org, with each extension’s id and version: a minute after starting, then '
      'once a day. Off per extension (Update automatically).'),
     ('Malicious extension list', 'raw.githubusercontent.com (chrome-mal-ids), once a day while extensions are installed.'),
@@ -394,21 +448,24 @@ OWN_CONNECTIONS = [
 
 # Open user-facing privacy issues, worded as features (not the tracker #406, nor build or infrastructure issues).
 NOT_YET = [
-    ((353,), 'Encrypted Client Hello, so that the name of the site is not sent in the clear'),
     ((408,), 'Revocation lists pushed to the browser, as Firefox’s CRLite, and a root store of Summit’s own'),
     ((435,), 'Fraudulent site warnings for single pages on shared hosts (address-level Safe Browsing)'),
-    ((410,), 'Releases signed with a key that is not on GitHub'),
-    ((417,), 'One mirror for Summit’s lists, and its own requests over Tor or a relay'),
-    ((456,), 'Hardened mode by default for sites you have never visited'),
-    ((472,), 'A time zone that matches the VPN’s exit, and English for sites with translation on your computer'),
+    ((417, 526), 'One signed mirror for Summit’s lists, and its own requests over Tor or a relay'),
+    ((517, 518), 'Hardened mode by default for sites you have never visited, and with web fonts limited'),
+    ((520, 521), 'Blend in: a time zone that matches the VPN’s exit, and pages translated back to your language on your computer'),
     ((473,), 'The privacy self-test run on every build'),
-    ((453, 455, 475), 'Web content in a sandbox on air/OS, each site in its own process, and a GPU process'),
-    ((483,), 'Linux: the rest of Summit’s privacy protections'),
-    ((484,), 'Linux and Android: connections and TLS sessions kept apart per site'),
-    ((481,), 'Linux and Android: update checks for the browser, and signed Linux repositories'),
+    ((522, 523, 524, 525), 'Web content in a sandbox on air/OS'),
+    ((455, 475), 'Each site in its own process, and a GPU process'),
+    ((484, 560), 'Linux and Android: connections kept apart per site'),
+    ((408, 557), 'Android: Certificate Transparency and stapled revocation answers (OCSP)'),
+    ((543, 544), 'Android: the WebRTC address setting, and a question before a site reaches your local network (Linux too)'),
+    ((545,), 'Android: what scripts read to tell machines apart, in the shield (Linux too)'),
+    ((541,), 'Android: cookies cleared by time range, not by the sites visited in it'),
+    ((546, 547, 548, 549), 'Android: off-the-record visits in a session of their own, Block Element, containers and profiles, and Blend in'),
+    ((481,), 'Android: a new version installed from Summit itself (today it tells you of one)'),
     ((487,), 'Linux and Android: passkeys'),
+    ((528,), 'Linux: containers and Blend in'),
     ((477, 486), 'Android and Linux: web content in tighter sandboxes'),
-    ((512,), 'Tor tabs on Android: TLS sessions never shared between sites’ circuits'),
 ]
 
 
@@ -466,12 +523,12 @@ def build(h):
 <nav class="toc" aria-label="Privacy topics"><p class="toc-title">On this page</p><ul>{toc}<li><a href="#own">{h.icon('globe', 'icon tiny')}Summit’s own connections</a></li><li><a href="#next">{h.icon('spark', 'icon tiny')}Not done yet</a></li></ul></nav>
 <div class="features-main">{''.join(sections)}
 <section class="fsection" id="own"><div class="fsection-head"><span class="ficon">{h.icon('globe')}</span><div><h2>Summit’s own connections</h2>
-<p class="lead">Besides the pages you open, Summit connects for these, and Preferences › Privacy lists them too. Each sends one generic Safari user agent, the same for every Summit, uses TLS 1.2 or later, and goes through your manual or system proxy and secure DNS. Tor windows never carry them.</p></div></div>
+<p class="lead">Besides the pages you open, Summit connects for these, and Preferences › Privacy lists them too. Each sends one generic Safari user agent, the same for every Summit, uses TLS 1.2 or later, and goes through your proxy (manual, the system’s, or a proxy auto-configuration script) and secure DNS. Tor windows never carry them.</p></div></div>
 <ul class="fitems">{own}</ul></section>
 <section class="fsection" id="next"><div class="fsection-head"><span class="ficon">{h.icon('spark')}</span><div><h2>Not done yet</h2>
 <p class="lead">Open issues on GitHub, with no dates. Follow them, or add your own.</p></div></div>
 <ul class="issue-list">{nxt}</ul></section>
-<p class="small muted">Written from Summit’s design notes and reviewed against Summit {commit} on {h.day(reviewed)}: everything above is in the air/OS and Haiku packages of that build. Proton VPN’s app is part of air/OS, and so is support for fingerprint readers.</p>
+<p class="small muted">Written from Summit’s design notes and reviewed against Summit {commit} on {h.day(reviewed)}: everything above is in the air/OS and Haiku packages of that build, except Summit for Android, which describes its build of {ANDROID_REVIEWED}. Proton VPN’s app is part of air/OS, and so is support for fingerprint readers.</p>
 </div></div>
 {h.closing()}'''
     h.page('/privacy/', 'Privacy',
