@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-13T15:16:54Z",
+ "fetched": "2026-12-13T16:10:14Z",
  "releases": {
   "latest": {
    "tag": "latest",
@@ -145,36 +145,36 @@
   },
   "latest-android": {
    "tag": "latest-android",
-   "published": "2026-12-12T20:17:08Z",
-   "commit": "21570bd",
+   "published": "2026-12-13T16:10:02Z",
+   "commit": "84247b5",
    "url": "https://github.com/airos-works/summit/releases/tag/latest-android",
    "assets": [
     {
-     "file": "summit-0.1.0.git20261212.0947-arm64-v8a.apk",
+     "file": "summit-0.1.0.git20261213.0710-arm64-v8a.apk",
      "package": "summit-android",
-     "version": "0.1.0.git20261212.0947",
+     "version": "0.1.0.git20261213.0710",
      "arch": "arm64-v8a",
-     "size": 123524379,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261212.0947-arm64-v8a.apk",
-     "sha256": "e0f25f358c7edcb4d0c9482631fd250f18e2383bb91cd9dba86f522733c71b5b"
+     "size": 123626843,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261213.0710-arm64-v8a.apk",
+     "sha256": "dd8307270fda3d3a9e4ccdb78645e4df67cc06039985213e1a0d3345fe351359"
     },
     {
-     "file": "summit-0.1.0.git20261212.0947-universal.apk",
+     "file": "summit-0.1.0.git20261213.0710-universal.apk",
      "package": "summit-android",
-     "version": "0.1.0.git20261212.0947",
+     "version": "0.1.0.git20261213.0710",
      "arch": "universal",
-     "size": 221059918,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261212.0947-universal.apk",
-     "sha256": "7a21468d3e1b49bb418a02fb9ebbae3e85ed6578495a92862db35fc97e3a688c"
+     "size": 221236110,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261213.0710-universal.apk",
+     "sha256": "a13301226e330ef95419ed396e6956308eb9672a8a21c6e4be9322c1b42436dc"
     },
     {
-     "file": "summit-0.1.0.git20261212.0947-x86_64.apk",
+     "file": "summit-0.1.0.git20261213.0710-x86_64.apk",
      "package": "summit-android",
-     "version": "0.1.0.git20261212.0947",
+     "version": "0.1.0.git20261213.0710",
      "arch": "x86_64",
-     "size": 114885678,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261212.0947-x86_64.apk",
-     "sha256": "71c8dea7f59701f0a6f8b72d93c6ca35ca664995c032cfcdb62e09a8eb8a77d8"
+     "size": 114979950,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261213.0710-x86_64.apk",
+     "sha256": "d7259c2f101121c2af6af558ab322715f72095b6dbafabe3b85b6e8b9dd10ee0"
     }
    ]
   }
