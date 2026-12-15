@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T11:27:26Z",
+ "fetched": "2026-12-15T12:15:47Z",
  "releases": {
   "latest": {
    "tag": "latest",
@@ -175,6 +175,23 @@
      "size": 114799726,
      "url": "https://github.com/airos-works/summit/releases/download/latest-android/summit-0.1.0.git20261214.0748-x86_64.apk",
      "sha256": "dff4c9f7a19e7cdb30c56bcefc4942e4acbf0246be92486b056126a5ecb1cc88"
+    }
+   ]
+  },
+  "latest-windows": {
+   "tag": "latest-windows",
+   "published": "2026-12-15T12:15:31Z",
+   "commit": "6193049",
+   "url": "https://github.com/airos-works/summit/releases/tag/latest-windows",
+   "assets": [
+    {
+     "file": "Summit-0.1.1.1-x64-Setup.exe",
+     "package": "summit-windows",
+     "version": "0.1.1.1",
+     "arch": "x86_64",
+     "size": 58472606,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-windows/Summit-0.1.1.1-x64-Setup.exe",
+     "sha256": "749e3ffcc50573ff4258b01a7e594fbdacdc2d0997118541643df00459b6310f"
     }
    ]
   }
