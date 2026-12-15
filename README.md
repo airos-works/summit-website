@@ -55,6 +55,19 @@ selects only the installer named in the release notes and checks its download UR
 and digest against the release API. Run `python3 scripts/test_windows.py`
 to test the download page before and after a release.
 
+The Linux workflow (`.github/workflows/linux.yml`) uses
+`WEBSITE_RELEASE=latest-linux` and commits "Downloads: Summit for Linux
+<commit>". `latest-linux` holds the `.deb` (Ubuntu, Debian) and `.rpm`
+(Fedora) packages for x86-64 and ARM64: `summit-browser` (the browser and
+engine) and the two interfaces, `summit-browser-gnome` and
+`summit-browser-kde`. The Linux card appears once that release exists. Its
+notes carry no checksums (they are in the release's signed `SHA256SUMS`), so
+`sync.py` takes each package's SHA-256 from GitHub's asset digest. The card's
+apt and dnf repository commands and key fingerprint follow Summit's
+`docs/linux.md` ("Package repositories"); they were run in Ubuntu 24.04 and
+Fedora 42 containers against the live release on 16 December 2026. Run
+`python3 scripts/test_linux.py` to test the download page with and without it.
+
 It pushes with a deploy key of this repository ("Summit CI: download
 links", write access), whose private half is the secret
 `SUMMIT_WEBSITE_DEPLOY_KEY` of airos-works/summit; nothing else has it. A

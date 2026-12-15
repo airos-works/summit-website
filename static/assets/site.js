@@ -110,8 +110,10 @@
         ? 'On a Windows PC? <a href="#windows">Get the 64-bit Windows installer</a>.'
         : 'Summit for Windows is coming soon.';
     } else if (/Linux|X11/i.test(ua)) {
-      message = 'You seem to be on Linux: a Linux version is coming after Android.';
       card = document.getElementById('linux');
+      message = card && card.classList.contains('dl-card')
+        ? 'On Linux? <a href="#linux">Get the packages for Ubuntu, Debian or Fedora</a>.'
+        : 'Summit for Linux is coming soon.';
     }
     if (message) {
       detected.innerHTML = message;

@@ -152,7 +152,14 @@ WINDOWS = RELEASES.get('latest-windows')
 if WINDOWS:
     PLAT['windows'].update(status='available', arch='Windows 10 and 11 · x86-64',
                            text='A native Windows desktop preview with an offline installer and automatic updates.')
-    PLATFORMS.sort(key=lambda platform: platform['status'] != 'available')
+# Linux is available from its first published build (the rolling latest-linux
+# release: .deb and .rpm packages, which CI also serves as an apt and a dnf
+# repository).
+LINUX = RELEASES.get('latest-linux')
+if LINUX:
+    PLAT['linux'].update(status='available', arch='Ubuntu · Debian · Fedora · x86-64 · ARM64',
+                         text='Summit for the Linux desktop: the same WebKit engine and browser core under a native GNOME (GTK 4) or KDE Plasma (Qt 6) interface, with GPU rendering and hardware video decoding.')
+PLATFORMS.sort(key=lambda platform: platform['status'] != 'available')
 
 
 def platform_names(names):
@@ -447,7 +454,7 @@ def home():
 <div><dt>Interop 2026 score, across {y26['tests']:,} labelled tests</dt><dd><span class="grad">{y26['summit']:.2f}%</span></dd></div>
 <div><dt>html5test.co points, of {h5['maximum']}</dt><dd>{summit_h5}</dd></div>
 <div><dt>Extension stores: Chrome Web Store and Firefox Add-ons</dt><dd>2</dd></div>
-<div><dt>Available for {TODAY}. {NEXT}</dt><dd>{len(AVAILABLE)}<small>+{len(UPCOMING)}</small></dd></div>
+<div><dt>Available for {TODAY}. {NEXT}</dt><dd>{len(AVAILABLE)}{f'<small>+{len(UPCOMING)}</small>' if UPCOMING else ''}</dd></div>
 </dl></section>
 
 <section class="wrap section">
@@ -678,6 +685,76 @@ def windows_card(rel):
 '''
 
 
+def command(text):
+    return f'<div class="cmd"><pre><code>{e(text)}</code></pre><button class="copy" type="button" data-copy="{e(text)}" aria-label="Copy the command" hidden>{icon("copy", "icon tiny")}</button></div>'
+
+
+LINUX_ROLE = {'summit-browser': 'The browser and its WebKit engine: needed with either interface',
+              'summit-browser-gnome': 'The GNOME interface (GTK 4 and libadwaita)',
+              'summit-browser-kde': 'The KDE Plasma interface (Qt 6)'}
+# docs/linux.md, "Package repositories": the key the packages and both repositories are signed with.
+LINUX_KEY = 'EA93 3DAB BCC2 0A07 9F3A 13D2 33E7 7FEF F242 1CEF'
+LINUX_FILES = 'https://github.com/airos-works/summit/releases/download/latest-linux/'
+APT_REPO = f"""sudo curl -fsSLo /usr/share/keyrings/summit-browser.gpg \\
+    {LINUX_FILES}summit-browser.gpg
+sudo tee /etc/apt/sources.list.d/summit-browser.sources <<'EOF'
+Types: deb
+URIs: {LINUX_FILES}
+Suites: ./
+Signed-By: /usr/share/keyrings/summit-browser.gpg
+EOF
+sudo apt update && sudo apt install summit-browser summit-browser-gnome"""
+DNF_REPO = f"""sudo curl -fsSLo /etc/pki/rpm-gpg/RPM-GPG-KEY-summit-browser \\
+    {LINUX_FILES}summit-browser.asc
+sudo curl -fsSLo /etc/yum.repos.d/summit-browser.repo \\
+    https://raw.githubusercontent.com/airos-works/summit/main/linux/data/summit-browser.repo
+sudo dnf install summit-browser summit-browser-kde"""
+
+
+def linux_table(rel, fmt, arch):
+    rows = []
+    for a in rel['assets']:
+        if a['arch'] != arch or not a['file'].endswith('.' + fmt):
+            continue
+        sha = f'<details class="sha"><summary>SHA-256</summary><code>{a["sha256"]}</code></details>' if a.get('sha256') else ''
+        rows.append(f'<tr><td><a href="{e(a["url"])}">{icon("download", "icon tiny")}<span>{e(a["file"])}</span></a>{sha}</td>'
+                    f'<td>{LINUX_ROLE.get(a["package"], "")}</td><td class="num">{size(a["size"])}</td></tr>')
+    if not rows:
+        return ''
+    return (f'<h4>{"x86-64" if arch == "x86_64" else "ARM64"}</h4><div class="table-wrap"><table class="pkgs"><thead><tr><th scope="col">Package</th>'
+            f'<th scope="col">Contains</th><th scope="col">Size</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def linux_card(rel):
+    arches = sorted({a['arch'] for a in rel['assets']}, reverse=True)
+    ver = next((a['version'] for a in rel['assets'] if a['package'] == 'summit-browser'), '')
+    systems = [('deb', 'ubuntu', 'Ubuntu and Debian', 'Ubuntu 24.04 and later, Debian 13 and later.',
+                'GNOME', '<code>summit-browser-kde_*.deb</code> for KDE Plasma',
+                'sudo apt install ./summit-browser_*.deb ./summit-browser-gnome_*.deb'),
+               ('rpm', 'fedora', 'Fedora', 'Fedora 42 and later.',
+                'KDE Plasma', '<code>summit-browser-gnome-*.rpm</code> for GNOME',
+                'sudo dnf install ./summit-browser-[0-9]*.rpm ./summit-browser-kde-*.rpm')]
+    parts = ''.join(f'<h3 class="dl-os" id="{id_}">{name} <span>.{fmt}</span></h3><p class="small muted">{note} Download the browser and the interface for your desktop into one folder and install them together. This installs the {ui} interface; use {other}:</p>'
+                    f'{command(cmd)}' + ''.join(linux_table(rel, fmt, a) for a in arches) for fmt, id_, name, note, ui, other, cmd in systems)
+    return f"""<section class="dl-card" id="linux">
+<div class="dl-head"><span class="ficon">{plogo('linux')}</span><div><h2>Linux</h2><p class="arch">{PLAT['linux']['arch']}</p></div><span class="badge available">Preview</span></div>
+<p>The same WebKit engine and browser as on air/OS, with a native interface for each desktop: GNOME (GTK 4 and libadwaita) or KDE Plasma (Qt 6). Install the browser package with the interface for your desktop, or both: <code>summit</code> opens the KDE interface on Plasma and LXQt and the GNOME one elsewhere.</p>
+<p>Pages, canvases and WebGL render on the GPU (Mesa’s drivers for Intel, AMD, NVIDIA and ARM graphics, or NVIDIA’s own driver), and video decodes in hardware through VA-API, NVDEC or V4L2 where the machine can. Without a GPU, pages render on the CPU.</p>
+{parts}
+<details class="manual"><summary>Updates: Summit’s signed apt and dnf repository</summary>
+<p>Installing <code>summit-browser</code> adds Summit’s signed package repository and its key, so Summit updates with the rest of the system: <code>apt upgrade</code>, <code>dnf upgrade</code>, GNOME Software or Discover. To install from the repository in the first place instead:</p>
+<h4>Ubuntu and Debian</h4>{command(APT_REPO)}
+<h4>Fedora</h4>{command(DNF_REPO)}
+<p class="small muted">The packages and both repositories are signed with the key <code>{LINUX_KEY}</code> (RSA 4096, “Summit Browser Linux packages”). The repository holds the latest build only.</p></details>
+<p class="small muted">Version {e(ver)}, built by CI from <a href="{REPO}/commit/{rel['commit']}"><code>{rel['commit']}</code></a> on {day(rel['published'])}. <a href="{DOCS}docs/linux.md">Summit for Linux: features and requirements</a> · <a href="{rel['url']}">All files of this release, with signed checksums</a></p></section>
+"""
+
+
+SOON_BLOCK = '''<h2 class="soon-title">Coming soon</h2>
+<div class="dl-soon-list">{soon}</div>
+<p class="small muted center">Want to help or follow along? The ports will be developed in the open at <a href="{repo}">airos-works/summit</a>.</p>'''
+
+
 def download():
     air, hk = RELEASES['latest'], RELEASES['latest-haiku']
     hk_arches = sorted({a['arch'] for a in hk['assets']}, reverse=True)
@@ -711,10 +788,9 @@ def download():
 <p class="small muted">Built from <code>{hk['commit']}</code> on {day(hk['published'])} against the Haiku SDKs. <a href="{hk['url']}">All files of this release</a></p></section>
 
 {android_card(ANDROID) if ANDROID else ''}
+{linux_card(LINUX) if LINUX else ''}
 {windows_card(WINDOWS) if WINDOWS else ''}
-<h2 class="soon-title">Coming soon</h2>
-<div class="dl-soon-list">{soon}</div>
-<p class="small muted center">Want to help or follow along? The ports will be developed in the open at <a href="{REPO}">airos-works/summit</a>.</p>
+{SOON_BLOCK.format(soon=soon, repo=REPO) if soon else ''}
 
 <section class="section dl-extra">
 <div class="card"><h3>{icon('code', 'icon tiny')} Build from source</h3><p>The browser, its WebKit engine patches and its tests are on GitHub, with the build scripts CI uses.</p><a class="text-link" href="{u('/developers/')}#source">Build instructions {icon('arrow', 'icon tiny')}</a></div>

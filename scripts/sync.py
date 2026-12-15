@@ -3,8 +3,9 @@
 
 `latest` holds the air/OS packages (x86_64 and arm64), `latest-haiku` the
 packages for a stock Haiku (R1/beta6 on x86_64, a nightly on arm64),
-`latest-android` the signed Android APKs (universal and per ABI), and
-`latest-windows` the current x64 installer. Uses GH_TOKEN / GITHUB_TOKEN when set,
+`latest-android` the signed Android APKs (universal and per ABI),
+`latest-linux` the .deb and .rpm packages (x86_64 and arm64; the engine and the
+GNOME and KDE interfaces), and `latest-windows` the current x64 installer. Uses GH_TOKEN / GITHUB_TOKEN when set,
 or the signed-in `gh` CLI; without either it reads the API anonymously. When
 GitHub cannot be reached the committed snapshot is kept, so the site always
 builds.
@@ -27,11 +28,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = 'airos-works/summit'
-TAGS = ['latest', 'latest-haiku', 'latest-android', 'latest-windows']
+TAGS = ['latest', 'latest-haiku', 'latest-android', 'latest-linux', 'latest-windows']
 # Releases the site can do without: until the first one is published, and for
 # the moment between CI deleting and recreating it, the snapshot's copy (or
 # nothing) stands.
-OPTIONAL = {'latest-android', 'latest-windows'}
+OPTIONAL = {'latest-android', 'latest-linux', 'latest-windows'}
 OUT = Path(__file__).resolve().parent.parent / 'data' / 'releases.json'
 
 
@@ -52,13 +53,21 @@ def api(path):
 
 def package(name):
     """summit_webkit-1.10.1.git20261127.0728-1-x86_64.hpkg -> (summit_webkit, 1.10.1..., x86_64);
-    summit-0.1.0.git20261205.0100-universal.apk -> (summit-android, 0.1.0..., universal)."""
+    summit-0.1.0.git20261205.0100-universal.apk -> (summit-android, 0.1.0..., universal);
+    summit-browser-gnome_0.1.0.git20261215.1531-1_amd64.deb and
+    summit-browser-gnome-0.1.0.git20261215.1531-1.x86_64.rpm -> (summit-browser-gnome, 0.1.0..., x86_64).
+    Linux packages keep their format in the file name; their architecture is
+    named as on the other platforms (x86_64, arm64)."""
     m = re.match(r'^(.+?)-(\d[^-]*)-(\d+)-([a-z0-9_]+)\.hpkg$', name)
     if m:
         return m.group(1), m.group(2), m.group(4)
     m = re.match(r'^summit-(\d[^-]*)-(universal|arm64-v8a|armeabi-v7a|x86_64|x86)\.apk$', name)
     if m:
         return 'summit-android', m.group(1), m.group(2)
+    m = (re.match(r'^(summit-browser(?:-gnome|-kde)?)_(\d[^_]*)-\d+_(amd64|arm64)\.deb$', name)
+         or re.match(r'^(summit-browser(?:-gnome|-kde)?)-(\d[^-]*)-\d+\.(x86_64|aarch64)\.rpm$', name))
+    if m:
+        return m.group(1), m.group(2), {'amd64': 'x86_64', 'aarch64': 'arm64'}.get(m.group(3), m.group(3))
     return None, None, None
 
 
@@ -114,9 +123,12 @@ def release(tag):
         name, version, arch = package(asset['name'])
         if not name:
             continue
+        # The Linux release lists no checksums in its notes (they are in its
+        # signed SHA256SUMS): GitHub's own digest of the asset stands in.
+        digest = asset.get('digest') or ''
         assets.append({'file': asset['name'], 'package': name, 'version': version, 'arch': arch,
                        'size': asset['size'], 'url': asset['browser_download_url'],
-                       'sha256': sums.get(asset['name'])})
+                       'sha256': sums.get(asset['name']) or (digest[7:] if digest.startswith('sha256:') else None)})
     assets.sort(key=lambda a: (a['arch'], a['package']))
     return {'tag': tag, 'published': data.get('published_at'), 'commit': commit[:7],
             'url': data.get('html_url'), 'assets': assets}
