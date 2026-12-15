@@ -47,6 +47,14 @@ does the same for `latest-android` with `WEBSITE_RELEASE=latest-android`
 Android <commit>". Until the first Android release exists the site leaves
 Android out and lists it as coming soon.
 
+The Windows workflow (`.github/workflows/windows.yml`) uses
+`WEBSITE_RELEASE=latest-windows`. The Windows card appears when CI publishes
+the first x64 installer. Its filename includes the build and attempt numbers.
+The release keeps earlier executables so cached links keep working. The site
+selects only the installer named in the release notes and checks its download URL
+and digest against the release API. Run `python3 scripts/test_windows.py`
+to test the download page before and after a release.
+
 It pushes with a deploy key of this repository ("Summit CI: download
 links", write access), whose private half is the secret
 `SUMMIT_WEBSITE_DEPLOY_KEY` of airos-works/summit; nothing else has it. A

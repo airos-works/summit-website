@@ -105,8 +105,10 @@
         ? 'You seem to be on Android: Summit for Android is ready for you below.'
         : 'You seem to be on Android: Summit for Android is the next port. Watch GitHub for news.';
     } else if (/Windows/i.test(ua)) {
-      message = 'You seem to be on Windows: a Windows version is coming after Android and Linux.';
       card = document.getElementById('windows');
+      message = card && card.classList.contains('dl-card')
+        ? 'On a Windows PC? <a href="#windows">Get the 64-bit Windows installer</a>.'
+        : 'Summit for Windows is coming soon.';
     } else if (/Linux|X11/i.test(ua)) {
       message = 'You seem to be on Linux: a Linux version is coming after Android.';
       card = document.getElementById('linux');

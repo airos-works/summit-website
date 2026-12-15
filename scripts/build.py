@@ -138,7 +138,7 @@ PLATFORMS = [
     {'id': 'linux', 'name': 'Linux', 'icon': 'terminal', 'logo': 'linux.svg', 'status': 'soon',
      'text': 'A desktop port to follow Android. Summit’s portable core is already built and tested on Linux.'},
     {'id': 'windows', 'name': 'Windows', 'icon': 'window', 'logo': 'windows.svg', 'status': 'soon',
-     'text': 'The third port, after Android and Linux.'},
+     'text': 'A native desktop version for 64-bit Windows.'},
 ]
 PLAT = {p['id']: p for p in PLATFORMS}
 # Android is available from its first published build (the rolling latest-android
@@ -148,8 +148,24 @@ if ANDROID:
     PLAT['android'].update(status='available', arch='Android 13 or later · ARM64 · x86-64',
                            text='Summit for phones, tablets and foldables: the same WebKit engine, extensions and blocker as on air/OS, under a native Android interface.')
     PLAT['linux']['status'] = 'next'
-TODAY = 'air/OS, Haiku and Android' if ANDROID else 'air/OS and Haiku'
-COMING = 'Linux and Windows' if ANDROID else 'Android, Linux and Windows'
+WINDOWS = RELEASES.get('latest-windows')
+if WINDOWS:
+    PLAT['windows'].update(status='available', arch='Windows 10 and 11 · x86-64',
+                           text='A native Windows desktop preview with an offline installer and automatic updates.')
+    PLATFORMS.sort(key=lambda platform: platform['status'] != 'available')
+
+
+def platform_names(names):
+    if len(names) < 2:
+        return ''.join(names)
+    return ', '.join(names[:-1]) + ' and ' + names[-1]
+
+
+AVAILABLE = [p['name'] for p in PLATFORMS if p['status'] == 'available']
+UPCOMING = [p['name'] for p in PLATFORMS if p['status'] != 'available']
+TODAY = platform_names(AVAILABLE)
+COMING = platform_names(UPCOMING)
+NEXT = f'{COMING} {"is" if len(UPCOMING) == 1 else "are"} coming soon.' if UPCOMING else ''
 
 
 def plogo(p, cls=''):
@@ -234,7 +250,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="footer-top">
 <div class="footer-brand"><a class="brand" href="{u('/')}"><img src="{asset('summit.svg')}" alt="" width="36" height="36"><span>Summit</span></a>
-<p>A native WebKit browser from the <a href="{AIROS}">air/OS</a> project. Available for air/OS{',' if ANDROID else ' and'} <a href="{HAIKU}">Haiku</a>{' and Android' if ANDROID else ''}; {COMING} are coming.</p>
+<p>A native WebKit browser from the <a href="{AIROS}">air/OS</a> project. Available for {TODAY.replace('Haiku', f'<a href="{HAIKU}">Haiku</a>')}. {NEXT}</p>
 <a class="btn ghost small" href="{REPO}">{GITHUB} airos-works/summit</a></div>
 <div class="footer-links">{links}</div></div>
 <div class="footer-bottom"><p>Summit’s application code is MIT licensed. WebKit and bundled components keep their own licenses.</p>
@@ -364,7 +380,7 @@ def closing():
     return f'''<section class="closing"><div class="closing-art" aria-hidden="true"></div>
 <div class="wrap closing-inner">{eyebrow('Get Summit')}
 <h2>Reach the whole web.</h2>
-<p>Summit comes with every air/OS image, and installs on Haiku in two packages{' and on Android from one APK' if ANDROID else ''}. {COMING} are next.</p>
+<p>Summit comes with every air/OS image. Download it for {platform_names(AVAILABLE[1:])}. {NEXT}</p>
 <div class="actions"><a class="btn primary" href="{u('/download/')}">{icon('download')} Download</a>
 <a class="btn ghost" href="{REPO}">{GITHUB} Star on GitHub</a></div></div></section>'''
 
@@ -411,7 +427,7 @@ def home():
 <div class="wrap hero-inner">
 <a class="announce" href="{u('/compatibility/')}"><span class="dot"></span><span>Interop 2026: <strong>{y26['summit']:.2f}%</strong></span><span class="announce-cta">See the results {icon('arrow', 'icon tiny')}</span></a>
 <h1>The modern web,<br><span class="grad">natively.</span></h1>
-<p class="lead">Summit is a fast, multiprocess WebKit browser built natively for {TODAY}, with Chrome and Firefox extensions, GPU rendering, built-in tracker blocking and real developer tools. {COMING} are on the way.</p>
+<p class="lead">Summit is a fast, multiprocess WebKit browser built natively for {TODAY}. On air/OS it includes Chrome and Firefox extensions, GPU rendering, built-in tracker blocking and developer tools. {NEXT}</p>
 <div class="actions"><a class="btn primary" href="{u('/download/')}">{icon('download')} Download Summit</a>
 <a class="btn ghost" href="{REPO}">{GITHUB} View on GitHub</a></div>
 <p class="hero-note">Free and open source · Included in every air/OS image</p>
@@ -431,7 +447,7 @@ def home():
 <div><dt>Interop 2026 score, across {y26['tests']:,} labelled tests</dt><dd><span class="grad">{y26['summit']:.2f}%</span></dd></div>
 <div><dt>html5test.co points, of {h5['maximum']}</dt><dd>{summit_h5}</dd></div>
 <div><dt>Extension stores: Chrome Web Store and Firefox Add-ons</dt><dd>2</dd></div>
-<div><dt>Platforms: {TODAY} today; {COMING} coming</dt><dd>{3 if ANDROID else 2}<small>+{2 if ANDROID else 3}</small></dd></div>
+<div><dt>Available for {TODAY}. {NEXT}</dt><dd>{len(AVAILABLE)}<small>+{len(UPCOMING)}</small></dd></div>
 </dl></section>
 
 <section class="wrap section">
@@ -458,7 +474,7 @@ def home():
 
 <section class="wrap section">
 <div class="section-head">{eyebrow('Built to travel')}<h2>One browser core.<br><span class="muted">A native interface for every platform.</span></h2>
-<p class="lead">Summit keeps its browser logic in portable C++ under a native interface for each system, on top of WebKit. {'That is how it reached Android, and how it will reach Linux and Windows,' if ANDROID else 'That is how it will reach Android, Linux and Windows'} without becoming a lowest-common-denominator app.</p></div>
+<p class="lead">Summit shares its C++ browser logic and WebKit engine across platforms. Each system has its own native interface.</p></div>
 {architecture()}</section>
 
 <section class="wrap section roadmap-section">
@@ -467,7 +483,7 @@ def home():
 <p class="center small muted">No dates yet. Watch <a href="{REPO}">airos-works/summit</a> on GitHub for news of each port.</p></section>
 {closing()}'''
     page('/', 'Summit: the modern web, natively',
-         f'Summit is a fast, native WebKit browser for {TODAY} with Chrome and Firefox extensions, GPU rendering and a {y26["summit"]:.2f}% Interop 2026 score. {COMING} are coming.',
+         f'Summit is a fast, native WebKit browser for {TODAY} with a {y26["summit"]:.2f}% Interop 2026 score. {NEXT}',
          body, cls='home')
 
 
@@ -577,7 +593,7 @@ def platforms():
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in diff)
     body = f'''<section class="page-hero"><div class="wrap">
 {eyebrow('Platforms')}<h1>Native today.<br><span class="grad">Everywhere next.</span></h1>
-<p class="lead">Summit started on air/OS and Haiku, where it is the native WebKit browser. {'Android came next; Linux and Windows follow, in that order' if ANDROID else 'Ports to Android, Linux and Windows are coming, in that order'}, each with its own native interface.</p></div></section>
+<p class="lead">Summit started on air/OS and Haiku. Today it runs on {TODAY}, with a native interface for each system. {NEXT}</p></div></section>
 <div class="wrap">
 <div class="pgrid">{''.join(cards)}</div>
 <section class="section"><div class="section-head">{eyebrow('air/OS and Haiku')}<h2>Two builds of every release.</h2>
@@ -588,11 +604,11 @@ def platforms():
 <p class="lead">Summit’s browser logic (profiles, bookmarks, history, extensions, developer tools, the MCP server) is portable C++ that already builds and runs its tests on Linux. Each platform gets its own native interface on top, and WebKit underneath.</p></div>
 {architecture()}
 <div class="callout"><span class="ficon">{icon('phone')}</span><div><h3>Ready for touch</h3><p>Summit has phone and tablet layouts, a tab grid and a share sheet on air/OS Mobile{', and a native interface for phones, tablets and foldables on Android' if ANDROID else ': the groundwork for Android'}. <a href="{u('/features/')}#touch">Touch and mobile layout</a></p></div></div></section>
-<section class="section roadmap-section"><div class="section-head">{eyebrow('Roadmap')}<h2>The order of the ports.</h2></div>{roadmap()}
+<section class="section roadmap-section"><div class="section-head">{eyebrow('Roadmap')}<h2>Available and upcoming ports.</h2></div>{roadmap()}
 <p class="center small muted">There are no release dates yet. New platforms will appear on the <a href="{u('/download/')}">download page</a> and in <a href="{REPO}/releases">GitHub releases</a>.</p></section>
 </div>
 {closing()}'''
-    page('/platforms/', 'Platforms', f'Summit runs on air/OS (x86-64 and ARM64), Haiku{" and Android" if ANDROID else ""} today. {COMING} ports are coming soon.', body, '/platforms/')
+    page('/platforms/', 'Platforms', f'Summit runs on {TODAY}. {NEXT}', body, '/platforms/')
 
 
 # ---------------------------------------------------------------- download
@@ -650,6 +666,18 @@ def android_card(rel):
 '''
 
 
+def windows_card(rel):
+    installer, = rel['assets']
+    return f'''<section class="dl-card" id="windows">
+<div class="dl-head"><span class="ficon">{plogo('windows')}</span><div><h2>Windows</h2><p class="arch">{PLAT['windows']['arch']}</p></div><span class="badge available">Preview</span></div>
+<p>Run the installer to add Summit to your Start menu. It includes the browser and its WebKit engine and installs for your account without administrator rights.</p>
+<p><a class="btn primary" href="{e(installer['url'])}">{icon('download')} Download for Windows</a> <span class="small muted">{e(installer['file'])} · {size(installer['size'])}</span></p>
+<details class="sha"><summary>SHA-256</summary><code>{e(installer['sha256'])}</code></details>
+<p>Windows may show an unknown publisher warning because the installer has no Authenticode signature. Summit checks for updates automatically and verifies each update with its release key. Changes take effect the next time you open the browser.</p>
+<p class="small muted">Version {e(installer['version'])}, built by CI from <a href="{REPO}/commit/{rel['commit']}"><code>{rel['commit']}</code></a> on {day(rel['published'])}. <a href="{DOCS}docs/windows.md">Windows features and limitations</a> · <a href="{rel['url']}">Release files and signed checksums</a></p></section>
+'''
+
+
 def download():
     air, hk = RELEASES['latest'], RELEASES['latest-haiku']
     hk_arches = sorted({a['arch'] for a in hk['assets']}, reverse=True)
@@ -682,6 +710,7 @@ def download():
 <p class="small muted">Built from <code>{hk['commit']}</code> on {day(hk['published'])} against the Haiku SDKs. <a href="{hk['url']}">All files of this release</a></p></section>
 
 {android_card(ANDROID) if ANDROID else ''}
+{windows_card(WINDOWS) if WINDOWS else ''}
 <h2 class="soon-title">Coming soon</h2>
 <div class="dl-soon-list">{soon}</div>
 <p class="small muted center">Want to help or follow along? The ports will be developed in the open at <a href="{REPO}">airos-works/summit</a>.</p>
@@ -689,9 +718,9 @@ def download():
 <section class="section dl-extra">
 <div class="card"><h3>{icon('code', 'icon tiny')} Build from source</h3><p>The browser, its WebKit engine patches and its tests are on GitHub, with the build scripts CI uses.</p><a class="text-link" href="{u('/developers/')}#source">Build instructions {icon('arrow', 'icon tiny')}</a></div>
 <div class="card"><h3>{icon('shield', 'icon tiny')} Check your download</h3><p>Every package lists its SHA-256 above; compare it with <code>sha256sum</code>. Packages are built only by Summit’s CI from public commits.</p></div>
-<div class="card"><h3>{icon('spark', 'icon tiny')} Found a problem?</h3><p>Report it with your air/OS release and steps to reproduce, and crash reports if there are any.</p><a class="text-link" href="{ISSUES}">Open an issue {icon('arrow', 'icon tiny')}</a></div>
+<div class="card"><h3>{icon('spark', 'icon tiny')} Found a problem?</h3><p>Report it with your operating system, Summit version and steps to reproduce, and crash reports if there are any.</p><a class="text-link" href="{ISSUES}">Open an issue {icon('arrow', 'icon tiny')}</a></div>
 </section></div>'''
-    page('/download/', 'Download', f'Download the Summit browser for air/OS (x86-64, ARM64), Haiku (R1/beta6 x86-64, ARM64 nightly){" and Android 13 or later" if ANDROID else ""}. {COMING} versions are coming soon.', body, '/download/')
+    page('/download/', 'Download', f'Download the Summit browser for {TODAY}. {NEXT}', body, '/download/')
 
 
 # ---------------------------------------------------------------- developers

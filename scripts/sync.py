@@ -3,7 +3,8 @@
 
 `latest` holds the air/OS packages (x86_64 and arm64), `latest-haiku` the
 packages for a stock Haiku (R1/beta6 on x86_64, a nightly on arm64),
-`latest-android` the signed Android APKs (universal and per ABI). Uses GH_TOKEN / GITHUB_TOKEN when set,
+`latest-android` the signed Android APKs (universal and per ABI), and
+`latest-windows` the current x64 installer. Uses GH_TOKEN / GITHUB_TOKEN when set,
 or the signed-in `gh` CLI; without either it reads the API anonymously. When
 GitHub cannot be reached the committed snapshot is kept, so the site always
 builds.
@@ -26,11 +27,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = 'airos-works/summit'
-TAGS = ['latest', 'latest-haiku', 'latest-android']
+TAGS = ['latest', 'latest-haiku', 'latest-android', 'latest-windows']
 # Releases the site can do without: until the first one is published, and for
 # the moment between CI deleting and recreating it, the snapshot's copy (or
 # nothing) stands.
-OPTIONAL = {'latest-android'}
+OPTIONAL = {'latest-android', 'latest-windows'}
 OUT = Path(__file__).resolve().parent.parent / 'data' / 'releases.json'
 
 
@@ -61,8 +62,44 @@ def package(name):
     return None, None, None
 
 
+def windows_release(data):
+    """The release keeps previous installers while cached download links expire.
+
+    Select only the version whose digest CI put in the release notes. During
+    upload the next executable may exist before its checksums are published.
+    """
+    tag = 'latest-windows'
+    notes = data.get('body') or ''
+    commit = re.search(r'^Built from ([0-9a-f]{40}) ', notes, re.M)
+    part = r'(?:0|[1-9][0-9]{0,4})'
+    version = part + r'(?:\.' + part + r'){3}'
+    rows = re.findall(r'^\| (Summit-(' + version + r')-x64-Setup\.exe) \| `([0-9a-f]{64})` \|\r?$', notes, re.M)
+    if not commit or len(rows) != 1:
+        raise ValueError('Expected one Windows installer and a source commit in the release notes')
+    filename, version, digest = rows[0]
+    # A rerun of the workflow can have the same commit as the previous
+    # installer. Give the CI updater a chance to retry a stale API response.
+    expected = os.environ.get('SUMMIT_WINDOWS_VERSION')
+    if expected and expected != version:
+        raise ValueError(f'Windows release is {version}, waiting for {expected}')
+    url = f'https://github.com/{REPO}/releases/download/{tag}/{filename}'
+    files = [a for a in data['assets'] if a['name'] == filename and a['state'] == 'uploaded']
+    if len(files) != 1 or any(int(n) > 65535 for n in version.split('.')):
+        raise ValueError(f'Missing or invalid Windows installer {filename}')
+    asset = files[0]
+    if asset['browser_download_url'] != url or asset['size'] <= 0 or (
+            asset.get('digest') and asset['digest'] != 'sha256:' + digest):
+        raise ValueError(f'Windows release metadata does not match {filename}')
+    return {'tag': tag, 'published': asset['created_at'], 'commit': commit.group(1)[:7],
+            'url': f'https://github.com/{REPO}/releases/tag/{tag}',
+            'assets': [{'file': filename, 'package': 'summit-windows', 'version': version,
+                        'arch': 'x86_64', 'size': asset['size'], 'url': url, 'sha256': digest}]}
+
+
 def release(tag):
     data = api(f'repos/{REPO}/releases/tags/{tag}')
+    if tag == 'latest-windows':
+        return windows_release(data)
     sums = {}
     for line in (data.get('body') or '').splitlines():
         m = re.match(r'^\|\s*(\S+\.(?:hpkg|apk))\s*\|\s*`([0-9a-f]{64})`\s*\|', line)
