@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T06:14:04Z",
+ "fetched": "2026-12-16T07:17:01Z",
  "releases": {
   "latest": {
    "tag": "latest",
@@ -180,117 +180,117 @@
   },
   "latest-linux": {
    "tag": "latest-linux",
-   "published": "2026-12-16T04:14:32Z",
-   "commit": "ce374ac",
+   "published": "2026-12-16T07:16:42Z",
+   "commit": "a24b863",
    "url": "https://github.com/airos-works/summit/releases/tag/latest-linux",
    "assets": [
     {
-     "file": "summit-browser-0.1.0.git20261216.0105-1.aarch64.rpm",
+     "file": "summit-browser-0.1.0.git20261216.0414-1.aarch64.rpm",
      "package": "summit-browser",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "arm64",
-     "size": 58045349,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-0.1.0.git20261216.0105-1.aarch64.rpm",
-     "sha256": "ec1b1903c108787af69f87c83fe282bc3fa0aae13e6988e92b2aec82da031394"
+     "size": 58060129,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-0.1.0.git20261216.0414-1.aarch64.rpm",
+     "sha256": "5c885febd3c10d0af7494083b815354046e0b51df0ddad0806e88cd876f4a4e6"
     },
     {
-     "file": "summit-browser_0.1.0.git20261216.0105-1_arm64.deb",
+     "file": "summit-browser_0.1.0.git20261216.0414-1_arm64.deb",
      "package": "summit-browser",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "arm64",
-     "size": 58449592,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser_0.1.0.git20261216.0105-1_arm64.deb",
-     "sha256": "cb74399c8d3c56773355f65b2454f928325b23b83f5302eb733a09eebb0f85f3"
+     "size": 58465500,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser_0.1.0.git20261216.0414-1_arm64.deb",
+     "sha256": "7d4f6a4b8fba595384d14cbb701bf688f72344d6e97d820f44167ebe7e3e7adb"
     },
     {
-     "file": "summit-browser-gnome-0.1.0.git20261216.0105-1.aarch64.rpm",
+     "file": "summit-browser-gnome-0.1.0.git20261216.0414-1.aarch64.rpm",
      "package": "summit-browser-gnome",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "arm64",
-     "size": 8884853,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome-0.1.0.git20261216.0105-1.aarch64.rpm",
-     "sha256": "fd3ce61e13ae629b7ad7589c7eff4f1726b1b5672f1e3cd18edab76f06c99085"
+     "size": 8886477,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome-0.1.0.git20261216.0414-1.aarch64.rpm",
+     "sha256": "b8337c0eb435fe56ac45fdf9a4390a874037f0bccb550aaae1eef017a676cc10"
     },
     {
-     "file": "summit-browser-gnome_0.1.0.git20261216.0105-1_arm64.deb",
+     "file": "summit-browser-gnome_0.1.0.git20261216.0414-1_arm64.deb",
      "package": "summit-browser-gnome",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "arm64",
-     "size": 8923336,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome_0.1.0.git20261216.0105-1_arm64.deb",
-     "sha256": "f8f3a9ca751d8813b0cc48aa25d7cfe561e98d8693b5ac84280360dff9a72f0d"
+     "size": 8927196,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome_0.1.0.git20261216.0414-1_arm64.deb",
+     "sha256": "d57ef8a4eb71de406b434b89feae136fbb2e157f192edf049e00874cbb682fcc"
     },
     {
-     "file": "summit-browser-kde-0.1.0.git20261216.0105-1.aarch64.rpm",
+     "file": "summit-browser-kde-0.1.0.git20261216.0414-1.aarch64.rpm",
      "package": "summit-browser-kde",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "arm64",
-     "size": 8951153,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde-0.1.0.git20261216.0105-1.aarch64.rpm",
-     "sha256": "cef5c5340702fcf43328eb2f2e5f9c903f422d1ee120da16e2208cfb15c646a5"
+     "size": 8954193,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde-0.1.0.git20261216.0414-1.aarch64.rpm",
+     "sha256": "4b31e211556f0119f15f849cc3eb7572ad6e32e77b4c1202432575e37386b41a"
     },
     {
-     "file": "summit-browser-kde_0.1.0.git20261216.0105-1_arm64.deb",
+     "file": "summit-browser-kde_0.1.0.git20261216.0414-1_arm64.deb",
      "package": "summit-browser-kde",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "arm64",
-     "size": 8998072,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde_0.1.0.git20261216.0105-1_arm64.deb",
-     "sha256": "b3a31132cf2d7ed217f35421f451804f4415fb86410153139defc9087a082794"
+     "size": 8999548,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde_0.1.0.git20261216.0414-1_arm64.deb",
+     "sha256": "4378b09d1f5b47ec916f63f70d0d02a2d1378eeb98c121d54450626c27cb4aa4"
     },
     {
-     "file": "summit-browser-0.1.0.git20261216.0105-1.x86_64.rpm",
+     "file": "summit-browser-0.1.0.git20261216.0414-1.x86_64.rpm",
      "package": "summit-browser",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "x86_64",
-     "size": 63527429,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-0.1.0.git20261216.0105-1.x86_64.rpm",
-     "sha256": "7c522e7a41057896d6f770dce92a3c9354aed7ee69abb61fcf6dfa52b21df93d"
+     "size": 63550685,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-0.1.0.git20261216.0414-1.x86_64.rpm",
+     "sha256": "9caba59ce0e56a8663b8a1144cadb51db2a5819597105077b73b9c2b5509eace"
     },
     {
-     "file": "summit-browser_0.1.0.git20261216.0105-1_amd64.deb",
+     "file": "summit-browser_0.1.0.git20261216.0414-1_amd64.deb",
      "package": "summit-browser",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "x86_64",
-     "size": 63964920,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser_0.1.0.git20261216.0105-1_amd64.deb",
-     "sha256": "8caa650772590194de4831ab58b38f8dacda6a58bbf91ed146e655ba980d97f3"
+     "size": 63981920,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser_0.1.0.git20261216.0414-1_amd64.deb",
+     "sha256": "a2349abb2931054ddb149ad3b06805380f21f09e4591c06adb1e483c9c49581d"
     },
     {
-     "file": "summit-browser-gnome-0.1.0.git20261216.0105-1.x86_64.rpm",
+     "file": "summit-browser-gnome-0.1.0.git20261216.0414-1.x86_64.rpm",
      "package": "summit-browser-gnome",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "x86_64",
-     "size": 8955153,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome-0.1.0.git20261216.0105-1.x86_64.rpm",
-     "sha256": "efcd3d6e8630aa2880a8a9803181252adfa958f91df635ed94c89fb6d978a963"
+     "size": 8959765,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome-0.1.0.git20261216.0414-1.x86_64.rpm",
+     "sha256": "0635172b7a6bd617b473ce28892b6d558478f387889d70408569007e28817237"
     },
     {
-     "file": "summit-browser-gnome_0.1.0.git20261216.0105-1_amd64.deb",
+     "file": "summit-browser-gnome_0.1.0.git20261216.0414-1_amd64.deb",
      "package": "summit-browser-gnome",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "x86_64",
-     "size": 9008004,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome_0.1.0.git20261216.0105-1_amd64.deb",
-     "sha256": "541e59b97aaca7375452fff846c8bdfe30b716c6ec26628f109e09454b741f92"
+     "size": 9011488,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-gnome_0.1.0.git20261216.0414-1_amd64.deb",
+     "sha256": "d654d13a1e42004c96584e1f81506cdae67f380b406fc79647344d4625ad1b71"
     },
     {
-     "file": "summit-browser-kde-0.1.0.git20261216.0105-1.x86_64.rpm",
+     "file": "summit-browser-kde-0.1.0.git20261216.0414-1.x86_64.rpm",
      "package": "summit-browser-kde",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "x86_64",
-     "size": 9034785,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde-0.1.0.git20261216.0105-1.x86_64.rpm",
-     "sha256": "9c51b66c0604106d7a0e1b59ad4a5184aa7463ad58aefe3aa8e225a265d741e7"
+     "size": 9039481,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde-0.1.0.git20261216.0414-1.x86_64.rpm",
+     "sha256": "21cc701b93e8c48032d5ec0380dc18ded205d67a75fb8cb60200b220ec2708e7"
     },
     {
-     "file": "summit-browser-kde_0.1.0.git20261216.0105-1_amd64.deb",
+     "file": "summit-browser-kde_0.1.0.git20261216.0414-1_amd64.deb",
      "package": "summit-browser-kde",
-     "version": "0.1.0.git20261216.0105",
+     "version": "0.1.0.git20261216.0414",
      "arch": "x86_64",
-     "size": 9092436,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde_0.1.0.git20261216.0105-1_amd64.deb",
-     "sha256": "d00e8aa5c96705d42dfcd239ddd1d4270a099af1fb510235f86896fff46d9711"
+     "size": 9097348,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-linux/summit-browser-kde_0.1.0.git20261216.0414-1_amd64.deb",
+     "sha256": "922972618e2b9dabb2db2e02901c8180cdfeb1c0365e2c61498f8345d0b56751"
     }
    ]
   },
