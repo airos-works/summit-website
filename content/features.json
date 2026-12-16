@@ -150,7 +150,7 @@
     ],
     [
      "Proton VPN in the toolbar",
-     "On air/OS a VPN button drives Proton VPN’s native app: connect, pick a country and see where you exit."
+     "On air/OS a VPN button drives Proton VPN’s native app: connect, pick a country and see where you exit. On Linux it follows Proton VPN or any other VPN NetworkManager connects."
     ],
     [
      "Fraudulent site warnings",
@@ -166,7 +166,7 @@
     ],
     [
      "Passwords and passkeys",
-     "Saved passwords, cards and passkeys are encrypted in the system key store, with an optional primary password, a fingerprint before they are shown, and a password health check."
+     "Saved passwords, cards and passkeys are encrypted in the system key store, with an optional primary password, a fingerprint before they are shown, a password health check, and sync only to an encrypted vault on your own drive."
     ],
     [
      "Extension site access",
@@ -220,7 +220,7 @@
     "summit-shield.jpg",
     "summit-private.png"
    ],
-   "note": "Privacy features reviewed against Summit 4e8b43f on 13 December 2026."
+   "note": "Privacy features reviewed against Summit e08b7c7 on 16 December 2026."
   },
   {
    "id": "profiles",
