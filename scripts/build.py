@@ -170,6 +170,7 @@ def platform_names(names):
 
 
 AVAILABLE = [p['name'] for p in PLATFORMS if p['status'] == 'available']
+ALL_AVAILABLE = len(AVAILABLE) == len(PLATFORMS)
 UPCOMING = [p['name'] for p in PLATFORMS if p['status'] != 'available']
 TODAY = platform_names(AVAILABLE)
 COMING = platform_names(UPCOMING)
@@ -488,7 +489,7 @@ def home():
 <section class="wrap section roadmap-section">
 <div class="section-head">{eyebrow('Roadmap')}<h2>Today {TODAY}.<br><span class="muted">Tomorrow, everywhere you browse.</span></h2></div>
 {roadmap()}
-<p class="center small muted">No dates yet. Watch <a href="{REPO}">airos-works/summit</a> on GitHub for news of each port.</p></section>
+<p class="center small muted">{'Every port has a build to download. Watch' if ALL_AVAILABLE else 'No dates yet. Watch'} <a href="{REPO}">airos-works/summit</a> on GitHub for news of each port.</p></section>
 {closing()}'''
     page('/', 'Summit: the modern web, natively',
          f'Summit is a fast, native WebKit browser for {TODAY} with a {y26["summit"]:.2f}% Interop 2026 score. {NEXT}',
@@ -502,7 +503,11 @@ def roadmap():
         steps.append(f'''<li class="step {p['status']}" id="road-{p['id']}"><span class="node">{icon('check' if p['status'] == 'available' else 'clock', 'icon tiny')}</span>
 <div class="step-card"><div class="step-top">{plogo(p)}<span class="badge {p['status']}">{state}</span></div>
 <h3>{p['name']}</h3><p>{e(p['text'])}</p></div></li>''')
-    return f'<ol class="roadmap">{"".join(steps)}</ol>'
+    # The finished part of the line runs to just before the first platform not yet available,
+    # and through the end once every one is (the line spans 4% to 96% of the row).
+    done = sum(p['status'] == 'available' for p in PLATFORMS)
+    pct = 100 if done == len(PLATFORMS) else max(0, round((done * 100 / len(PLATFORMS) - 5) / 0.92))
+    return f'<ol class="roadmap" style="--done:{pct}%">{"".join(steps)}</ol>'
 
 
 # ---------------------------------------------------------------- features
@@ -612,8 +617,8 @@ def platforms():
 <p class="lead">Summit’s browser logic (profiles, bookmarks, history, extensions, developer tools, the MCP server) is portable C++ that already builds and runs its tests on Linux. Each platform gets its own native interface on top, and WebKit underneath.</p></div>
 {architecture()}
 <div class="callout"><span class="ficon">{icon('phone')}</span><div><h3>Ready for touch</h3><p>Summit has phone and tablet layouts, a tab grid and a share sheet on air/OS Mobile{', and a native interface for phones, tablets and foldables on Android' if ANDROID else ': the groundwork for Android'}. <a href="{u('/features/')}#touch">Touch and mobile layout</a></p></div></div></section>
-<section class="section roadmap-section"><div class="section-head">{eyebrow('Roadmap')}<h2>Available and upcoming ports.</h2></div>{roadmap()}
-<p class="center small muted">There are no release dates yet. New platforms will appear on the <a href="{u('/download/')}">download page</a> and in <a href="{REPO}/releases">GitHub releases</a>.</p></section>
+<section class="section roadmap-section"><div class="section-head">{eyebrow('Roadmap')}<h2>{'Available on every port.' if ALL_AVAILABLE else 'Available and upcoming ports.'}</h2></div>{roadmap()}
+<p class="center small muted">{'Every build is on the' if ALL_AVAILABLE else 'There are no release dates yet. New platforms will appear on the'} <a href="{u('/download/')}">download page</a> and in <a href="{REPO}/releases">GitHub releases</a>.</p></section>
 </div>
 {closing()}'''
     page('/platforms/', 'Platforms', f'Summit runs on {TODAY}. {NEXT}', body, '/platforms/')

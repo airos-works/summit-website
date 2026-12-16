@@ -254,7 +254,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);border:
 
 /* Roadmap */
 .roadmap{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
-.roadmap:before{content:"";position:absolute;left:4%;right:4%;top:15px;height:2px;background:linear-gradient(90deg,var(--teal) 0 38%,var(--line-2) 38% 100%)}
+.roadmap:before{content:"";position:absolute;left:4%;right:4%;top:15px;height:2px;background:linear-gradient(90deg,var(--teal) 0 var(--done,38%),var(--line-2) var(--done,38%) 100%)}
 .step{position:relative;padding-top:46px}
 .node{position:absolute;top:0;left:22px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);color:var(--muted)}
 .step.available .node{border-color:var(--teal);color:var(--teal);background:var(--surface)}
