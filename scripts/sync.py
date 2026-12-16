@@ -103,10 +103,23 @@ def windows_release(data):
     if asset['browser_download_url'] != url or asset['size'] <= 0 or (
             asset.get('digest') and asset['digest'] != 'sha256:' + digest):
         raise ValueError(f'Windows release metadata does not match {filename}')
+    installer = {'file': filename, 'package': 'summit-windows', 'version': version,
+                 'arch': 'x86_64', 'size': asset['size'], 'url': url, 'sha256': digest}
+    # Use the publisher from the same release as the selected installer.
+    # Older previews have only a signed update manifest.
+    prefix = 'The installer has a timestamped Authenticode signature from '
+    if prefix in notes:
+        names = re.findall('^' + re.escape(prefix) + r"\*\*([\w][\w .,&'()-]{0,119})\*\*\.\r?$", notes, re.M)
+        if (notes.count(prefix) != 1 or len(names) != 1 or names[0] != names[0].strip()
+                or not asset.get('digest')):
+            raise ValueError('Invalid Windows publisher or missing asset digest')
+        installer['publisher'] = names[0]
+    if (os.environ.get('SUMMIT_TESTED_INSTALLER_SHA256', digest) != digest
+            or os.environ.get('SUMMIT_TESTED_PUBLISHER', installer.get('publisher', '')) != installer.get('publisher', '')):
+        raise ValueError('Windows release differs from the tested installer')
     return {'tag': tag, 'published': asset['created_at'], 'commit': commit.group(1)[:7],
             'url': f'https://github.com/{REPO}/releases/tag/{tag}',
-            'assets': [{'file': filename, 'package': 'summit-windows', 'version': version,
-                        'arch': 'x86_64', 'size': asset['size'], 'url': url, 'sha256': digest}]}
+            'assets': [installer]}
 
 
 def release(tag):

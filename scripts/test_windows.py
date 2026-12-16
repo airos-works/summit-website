@@ -1,4 +1,4 @@
-"""Exercise the rolling Windows release and both states of the download page."""
+"""Exercise the rolling Windows release and its download page."""
 import json
 import os
 import shutil
@@ -20,6 +20,8 @@ def installer(version):
 
 
 class WindowsRelease(unittest.TestCase):
+    signed = 'The installer has a timestamped Authenticode signature from **Test & Co.**.\r\n'
+
     def setUp(self):
         self.current = installer('0.1.23.1')
         self.data = {
@@ -52,6 +54,21 @@ class WindowsRelease(unittest.TestCase):
             release = sync.windows_release(self.data)
             self.assertEqual(release['assets'][0]['version'], '0.1.23.2')
 
+    def test_tested_publisher_and_digest(self):
+        signed = dict(self.data, body=self.data['body'] + self.signed)
+        with patch.dict(os.environ, SUMMIT_TESTED_INSTALLER_SHA256='a'*64, SUMMIT_TESTED_PUBLISHER='Test & Co.'):
+            self.assertEqual(sync.windows_release(signed)['assets'][0]['publisher'], 'Test & Co.')
+            with self.assertRaises(ValueError):
+                sync.windows_release(self.data)
+            for suffix in (self.signed * 2, self.signed.replace('Test', 'Other'), self.signed.replace('Test', '<i>')):
+                with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                    sync.windows_release(dict(self.data, body=self.data['body'] + suffix))
+        with patch.dict(os.environ, SUMMIT_TESTED_INSTALLER_SHA256='d'*64):
+            with self.assertRaises(ValueError):
+                sync.windows_release(signed)
+        with self.assertRaises(ValueError):
+            sync.windows_release(dict(signed, assets=[dict(self.current, digest=None)]))
+
     def test_site(self):
         source = sync.OUT.parents[1]
         with tempfile.TemporaryDirectory() as temp:
@@ -61,7 +78,9 @@ class WindowsRelease(unittest.TestCase):
             snapshot = root / 'data/releases.json'
             data = json.loads(snapshot.read_text())
             data['releases'].pop('latest-windows', None)
-            for available in (False, True):
+            for available, signed in ((False, False), (True, False), (True, True)):
+                if signed:
+                    self.data['body'] += self.signed
                 if available:
                     data['releases']['latest-windows'] = sync.windows_release(self.data)
                 snapshot.write_text(json.dumps(data))
@@ -71,6 +90,9 @@ class WindowsRelease(unittest.TestCase):
                 self.assertEqual(page.count('id="windows"'), 1)
                 self.assertEqual(page.count(self.current['browser_download_url']), int(available))
                 self.assertEqual('a' * 64 in page, available)
+                self.assertEqual('unknown publisher' in page, available and not signed)
+                self.assertEqual('Test &amp; Co.' in page, signed)
+                self.assertEqual('SmartScreen' in page, signed)
                 self.assertNotIn('Summit-0.1.24.1', page)
 
 

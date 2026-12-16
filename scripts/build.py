@@ -682,12 +682,17 @@ def android_card(rel):
 
 def windows_card(rel):
     installer, = rel['assets']
+    if publisher := installer.get('publisher'):
+        signature = (f'Check that Windows shows <strong>{e(publisher)}</strong> as the verified publisher. '
+                     'A SmartScreen reputation warning can still appear for a signed download.')
+    else:
+        signature = 'Windows may show an unknown publisher warning because the installer has no Authenticode signature.'
     return f'''<section class="dl-card" id="windows">
 <div class="dl-head"><span class="ficon">{plogo('windows')}</span><div><h2>Windows</h2><p class="arch">{PLAT['windows']['arch']}</p></div><span class="badge available">Preview</span></div>
 <p>Run the installer to add Summit to your Start menu. It includes the browser and its WebKit engine and installs for your account without administrator rights.</p>
 <p><a class="btn primary" href="{e(installer['url'])}">{icon('download')} Download for Windows</a> <span class="small muted">{e(installer['file'])} · {size(installer['size'])}</span></p>
 <details class="sha"><summary>SHA-256</summary><code>{e(installer['sha256'])}</code></details>
-<p>Windows may show an unknown publisher warning because the installer has no Authenticode signature. Summit checks for updates automatically and verifies each update with its release key. Changes take effect the next time you open the browser.</p>
+<p>{signature} Summit checks for updates automatically and verifies each update with its release key. Changes take effect the next time you open the browser.</p>
 <p class="small muted">Version {e(installer['version'])}, built by CI from <a href="{REPO}/commit/{rel['commit']}"><code>{rel['commit']}</code></a> on {day(rel['published'])}. <a href="{DOCS}docs/windows.md">Windows features and limitations</a> · <a href="{rel['url']}">Release files and signed checksums</a></p></section>
 '''
 
