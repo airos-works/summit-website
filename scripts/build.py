@@ -777,9 +777,14 @@ def download():
     soon = ''.join(f'''<article class="dl-soon" id="{p['id']}"><span class="ficon">{plogo(p)}</span><div><h3>{p['name']}</h3>
 <p>{e(p['text'])}</p></div><span class="badge {p['status']}">{STATUS[p['status']]}</span></article>''' for p in PLATFORMS if p['status'] != 'available')
     cmd = 'pkgman install ./summit_webkit-*.hpkg ./summit-*.hpkg'
+    # Shortcuts to each platform's card (or its "coming soon" entry), in a fixed order.
+    jump = ''.join(f'<a class="btn ghost small" href="#{pid}">{plogo(pid)}{PLAT[pid]["name"]}'
+                   + ('' if PLAT[pid]['status'] == 'available' else ' <span class="muted">(soon)</span>') + '</a>'
+                   for pid in ('airos', 'haiku', 'android', 'linux', 'windows'))
     body = f'''<section class="page-hero"><div class="wrap">
 {eyebrow('Download')}<h1>Get <span class="grad">Summit.</span></h1>
 <p class="lead">Summit {e(version(air))}, built by air/OS CI from <a href="{REPO}/commit/{air['commit']}"><code>{air['commit']}</code></a> on {day(air['published'])}. Development preview: web compatibility and extension support are still growing.</p>
+<nav class="dl-jump" aria-label="Go to the download for your system">{jump}</nav>
 <p class="detected" hidden></p></div></section>
 <div class="wrap download-page">
 <section class="dl-card featured" id="airos">

@@ -367,6 +367,8 @@ tbody th{font-weight:550;color:var(--ink)}
 /* Download page */
 .download-page{padding-top:48px}
 .detected{margin-top:18px;font-size:14px;color:var(--teal)}
+.dl-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.dl-jump .plogo{height:17px}.dl-jump .plogo.logo-haiku{height:14px}.dl-jump .plogo.logo-android{height:19px}
 .dl-card{padding:32px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);margin-bottom:20px}
 .dl-card.featured{border-color:var(--line-2);background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%)}
 .dl-card.mine,.dl-soon.mine{box-shadow:0 0 0 2px var(--accent),0 0 0 8px var(--glow)}
