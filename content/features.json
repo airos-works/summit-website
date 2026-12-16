@@ -258,6 +258,62 @@
    ]
   },
   {
+   "id": "sync",
+   "icon": "cloud",
+   "title": "Sync",
+   "menu": "Your devices, through your own drive",
+   "text": "Keep bookmarks, settings, history, passwords and passkeys the same on each of your devices, in one encrypted vault on your own Google Drive, Proton Drive, WebDAV server or Nextcloud. Summit runs no account server and never sees what you sync.",
+   "items": [
+    [
+     "Your own storage",
+     "Choose Google Drive, Proton Drive, a WebDAV server or Nextcloud in Summit’s Sync settings. Create a vault on the first device and join it from the others. There is no Summit account, hosted storage or server in between."
+    ],
+    [
+     "Encrypted before it leaves",
+     "Everything is encrypted on the device with AES-256-GCM, under keys derived from your sync password with Argon2id, before it is uploaded. The sync password is separate from the drive’s sign-in and is never sent anywhere. With no recovery service, a lost sync password means the copy on the drive cannot be opened."
+    ],
+    [
+     "You choose what travels",
+     "Preferences and site settings, bookmarks and the Reading List are on by default. Browsing history, addresses and form history, saved passwords and passkeys are each optional. Open tabs, cookies, permissions, certificate exceptions, proxies, payment cards and extension data stay on the device."
+    ],
+    [
+     "Passwords and passkeys",
+     "Saved website passwords and new Summit passkeys can be backed up and used on your other devices. When two devices have different passwords for one account, Summit asks which to keep. Signing in with a passkey on another device still takes that device’s own confirmation."
+    ],
+    [
+     "Merged, not overwritten",
+     "Changes made on different devices, offline ones included, are merged item by item. Deleting an item deletes it everywhere, and an old copy on a device that was offline cannot bring it back."
+    ],
+    [
+     "On your schedule",
+     "Summit checks for changes every 15 minutes, or at an interval from 1 to 60 minutes, or only when you choose Sync now. Pause, lock or disconnect at any time: disconnecting leaves the browser’s data and the drive as they are."
+    ],
+    [
+     "One drive, several people",
+     "Give each person their own sync username and password and their vaults stay apart on the same drive. Share a vault only when you mean to share everything in it."
+    ],
+    [
+     "Across your systems",
+     "air/OS, Haiku, Linux (GNOME and KDE) and Windows share one vault, so a bookmark saved on one appears on the others. Summit for Android gets Sync in its next release."
+    ]
+   ],
+   "docs": [
+    [
+     "Summit Sync",
+     "docs/sync.md"
+    ],
+    [
+     "Saved passwords",
+     "docs/saved-passwords.md#syncing-sign-ins"
+    ],
+    [
+     "Passkeys",
+     "docs/webauthn-passkeys.md"
+    ]
+   ],
+   "note": "Private windows never sync. The storage provider sees how many encrypted files the vault has, their sizes and when they change, but not what they hold. Reviewed against Summit e08b7c7 on 16 December 2026."
+  },
+  {
    "id": "reading",
    "icon": "book",
    "title": "Reading and translation",

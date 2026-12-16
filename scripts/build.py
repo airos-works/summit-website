@@ -101,6 +101,7 @@ ICONS = {
     'key': '<circle cx="8" cy="12" r="4"/><path d="M12 12h8.5M17.5 12v3M20.5 12v2.5"/>',
     'trash': '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',
     'onion': '<path d="M12 3.5c-1 2.4-6.5 5-6.5 10a6.5 6.5 0 0 0 13 0c0-5-5.5-7.6-6.5-10z"/><path d="M12 8c-.8 1.6-3.5 3.5-3.5 6a3.5 3.5 0 0 0 7 0c0-2.5-2.7-4.4-3.5-6z"/>',
+    'cloud': '<path d="M7 18.5h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.7 9.06 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 14.5h5M12.5 12.5l2 2-2 2"/>',
     'chart': '<path d="M4 20V11M10 20V5M16 20v-7M2.5 20.5h19"/>',
     'cookie': '<path d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 4 4 3 3 0 0 0 5 5z"/><circle cx="9" cy="10" r=".9"/><circle cx="14.5" cy="15" r=".9"/><circle cx="8.5" cy="15.5" r=".9"/>',
     'alert': '<path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/>',
@@ -419,9 +420,9 @@ def home():
     y26, h5 = interop(2026), COMPAT['html5test']
     summit_h5 = next(r['score'] for r in h5['results'] if r.get('summit'))
     cards = ''.join(f'''<a class="fcard" href="{u(c['page']) if c.get('page') else u('/features/') + '#' + c['id']}"><span class="ficon">{icon(c['icon'])}</span>
-<h3>{e(c['title'])}</h3><p>{e(c['text'].split('. ')[0].rstrip('.'))}.</p><span class="more">Learn more {icon('arrow', 'icon tiny')}</span></a>''' for c in CATS if c['id'] not in ('profiles', 'updates', 'touch'))
+<h3>{e(c['title'])}</h3><p>{e(c['text'].split('. ')[0].rstrip('.'))}.</p><span class="more">Learn more {icon('arrow', 'icon tiny')}</span></a>''' for c in CATS if c['id'] not in ('profiles', 'sync', 'updates', 'touch'))
     cards += f'''<a class="fcard all" href="{u('/features/')}"><span class="ficon">{icon('spark')}</span><h3>And much more</h3>
-<p>Profiles and containers, touch layouts, in-browser updates, colour emoji, native form pickers, caret browsing…</p><span class="more">Every feature {icon('arrow', 'icon tiny')}</span></a>'''
+<p>Sync through your own drive, profiles and containers, touch layouts, in-browser updates, colour emoji, caret browsing…</p><span class="more">Every feature {icon('arrow', 'icon tiny')}</span></a>'''
 
     def showcase(n, cat, title, text, points, image, extra=''):
         more = u(CAT[cat]['page']) if CAT[cat].get('page') else f"{u('/features/')}#{cat}"
@@ -539,7 +540,7 @@ def features():
 <p class="small muted">Features reviewed against Summit {FEATURES['source_commit']} on {day(FEATURES['reviewed'])}. Some work better on air/OS than on stock Haiku; see <a href="{u('/platforms/')}">Platforms</a>.</p>
 </div></div>
 {closing()}'''
-    page('/features/', 'Features', 'Tabs, Chrome and Firefox extensions, privacy, profiles, reader mode, translation, streaming video, WebGL, devices and developer tools in the Summit browser.', body, '/features/')
+    page('/features/', 'Features', 'Tabs, Chrome and Firefox extensions, privacy, profiles, sync, reader mode, translation, streaming video, WebGL, devices and developer tools in the Summit browser.', body, '/features/')
 
 
 # ---------------------------------------------------------------- compatibility
