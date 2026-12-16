@@ -112,7 +112,9 @@
     } else if (/Linux|X11/i.test(ua)) {
       card = document.getElementById('linux');
       message = card && card.classList.contains('dl-card')
-        ? 'On Linux? <a href="#linux">Get the packages for Ubuntu, Debian or Fedora</a>.'
+        ? (document.getElementById('appimage')
+          ? 'On Linux? <a href="#linux">Get the packages for Ubuntu, Debian or Fedora</a>, or the <a href="#appimage">AppImage</a> for other distributions.'
+          : 'On Linux? <a href="#linux">Get the packages for Ubuntu, Debian or Fedora</a>.')
         : 'Summit for Linux is coming soon.';
     }
     if (message) {

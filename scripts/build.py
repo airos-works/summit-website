@@ -154,10 +154,11 @@ if WINDOWS:
                            text='A native Windows desktop preview with an offline installer and automatic updates.')
 # Linux is available from its first published build (the rolling latest-linux
 # release: .deb and .rpm packages, which CI also serves as an apt and a dnf
-# repository).
+# repository, and AppImages for the other distributions).
 LINUX = RELEASES.get('latest-linux')
 if LINUX:
-    PLAT['linux'].update(status='available', arch='Ubuntu · Debian · Fedora · x86-64 · ARM64',
+    linux_systems = 'Ubuntu · Debian · Fedora' + (' · AppImage' if any(a['package'] == 'summit-appimage' for a in LINUX['assets']) else '')
+    PLAT['linux'].update(status='available', arch=f'{linux_systems} · x86-64 · ARM64',
                          text='Summit for the Linux desktop: the same WebKit engine and browser core under a native GNOME (GTK 4) or KDE Plasma (Qt 6) interface, with GPU rendering and hardware video decoding.')
 PLATFORMS.sort(key=lambda platform: platform['status'] != 'available')
 
@@ -691,7 +692,8 @@ def command(text):
 
 LINUX_ROLE = {'summit-browser': 'The browser and its WebKit engine: needed with either interface',
               'summit-browser-gnome': 'The GNOME interface (GTK 4 and libadwaita)',
-              'summit-browser-kde': 'The KDE Plasma interface (Qt 6)'}
+              'summit-browser-kde': 'The KDE Plasma interface (Qt 6)',
+              'summit-appimage': 'The browser, its engine and both interfaces in one file'}
 # docs/linux.md, "Package repositories": the key the packages and both repositories are signed with.
 LINUX_KEY = 'EA93 3DAB BCC2 0A07 9F3A 13D2 33E7 7FEF F242 1CEF'
 LINUX_FILES = 'https://github.com/airos-works/summit/releases/download/latest-linux/'
@@ -736,6 +738,14 @@ def linux_card(rel):
                 'sudo dnf install ./summit-browser-[0-9]*.rpm ./summit-browser-kde-*.rpm')]
     parts = ''.join(f'<h3 class="dl-os" id="{id_}">{name} <span>.{fmt}</span></h3><p class="small muted">{note} Download the browser and the interface for your desktop into one folder and install them together. This installs the {ui} interface; use {other}:</p>'
                     f'{command(cmd)}' + ''.join(linux_table(rel, fmt, a) for a in arches) for fmt, id_, name, note, ui, other, cmd in systems)
+    # The AppImages, for the distributions without .deb or .rpm packages (docs/linux.md, "AppImage").
+    if any(a['package'] == 'summit-appimage' for a in rel['assets']):
+        parts += ('<h3 class="dl-os" id="appimage">Other distributions <span>.AppImage</span></h3><p class="small muted">Arch, openSUSE and other distributions with glibc 2.39 or later. '
+                  'One file holds the browser, its engine and both interfaces: make it executable and start it, no installation needed. '
+                  'It needs FUSE 3 to run (or start it with <code>--appimage-extract-and-run</code>), and AppImageUpdate or Gear Lever can update it. '
+                  'On Ubuntu, use the .deb instead: the AppImage’s web page sandbox needs user namespaces Ubuntu allows only to installed programs.</p>'
+                  + command('chmod +x Summit-*-x86_64.AppImage && ./Summit-*-x86_64.AppImage')
+                  + ''.join(linux_table(rel, 'AppImage', a) for a in arches))
     return f"""<section class="dl-card" id="linux">
 <div class="dl-head"><span class="ficon">{plogo('linux')}</span><div><h2>Linux</h2><p class="arch">{PLAT['linux']['arch']}</p></div><span class="badge available">Preview</span></div>
 <p>The same WebKit engine and browser as on air/OS, with a native interface for each desktop: GNOME (GTK 4 and libadwaita) or KDE Plasma (Qt 6). Install the browser package with the interface for your desktop, or both: <code>summit</code> opens the KDE interface on Plasma and LXQt and the GNOME one elsewhere.</p>

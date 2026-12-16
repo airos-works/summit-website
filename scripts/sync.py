@@ -5,7 +5,7 @@
 packages for a stock Haiku (R1/beta6 on x86_64, a nightly on arm64),
 `latest-android` the signed Android APKs (universal and per ABI),
 `latest-linux` the .deb and .rpm packages (x86_64 and arm64; the engine and the
-GNOME and KDE interfaces), and `latest-windows` the current x64 installer. Uses GH_TOKEN / GITHUB_TOKEN when set,
+GNOME and KDE interfaces) and the AppImages for other distributions, and `latest-windows` the current x64 installer. Uses GH_TOKEN / GITHUB_TOKEN when set,
 or the signed-in `gh` CLI; without either it reads the API anonymously. When
 GitHub cannot be reached the committed snapshot is kept, so the site always
 builds.
@@ -55,7 +55,8 @@ def package(name):
     """summit_webkit-1.10.1.git20261127.0728-1-x86_64.hpkg -> (summit_webkit, 1.10.1..., x86_64);
     summit-0.1.0.git20261205.0100-universal.apk -> (summit-android, 0.1.0..., universal);
     summit-browser-gnome_0.1.0.git20261215.1531-1_amd64.deb and
-    summit-browser-gnome-0.1.0.git20261215.1531-1.x86_64.rpm -> (summit-browser-gnome, 0.1.0..., x86_64).
+    summit-browser-gnome-0.1.0.git20261215.1531-1.x86_64.rpm -> (summit-browser-gnome, 0.1.0..., x86_64);
+    Summit-0.1.0.git20261216.0719-aarch64.AppImage -> (summit-appimage, 0.1.0..., arm64).
     Linux packages keep their format in the file name; their architecture is
     named as on the other platforms (x86_64, arm64)."""
     m = re.match(r'^(.+?)-(\d[^-]*)-(\d+)-([a-z0-9_]+)\.hpkg$', name)
@@ -68,6 +69,9 @@ def package(name):
          or re.match(r'^(summit-browser(?:-gnome|-kde)?)-(\d[^-]*)-\d+\.(x86_64|aarch64)\.rpm$', name))
     if m:
         return m.group(1), m.group(2), {'amd64': 'x86_64', 'aarch64': 'arm64'}.get(m.group(3), m.group(3))
+    m = re.match(r'^Summit-(\d[^-]*)-(x86_64|aarch64)\.AppImage$', name)
+    if m:
+        return 'summit-appimage', m.group(1), {'aarch64': 'arm64'}.get(m.group(2), m.group(2))
     return None, None, None
 
 

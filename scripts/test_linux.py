@@ -12,9 +12,12 @@ import sync
 
 VERSION = '0.1.0.git20261215.1531'
 FILES = [f'summit-browser{p}_{VERSION}-1_{a}.deb' for p in ('', '-gnome', '-kde') for a in ('amd64', 'arm64')] + \
-        [f'summit-browser{p}-{VERSION}-1.{a}.rpm' for p in ('', '-gnome', '-kde') for a in ('x86_64', 'aarch64')]
-# Files of the release that are not packages to offer: the debug information and the apt repository.
-OTHER = [f'summit-browser-debug-{VERSION}-x86_64.tar.xz', 'InRelease', 'Packages.xz', 'Release.gpg',
+        [f'summit-browser{p}-{VERSION}-1.{a}.rpm' for p in ('', '-gnome', '-kde') for a in ('x86_64', 'aarch64')] + \
+        [f'Summit-{VERSION}-{a}.AppImage' for a in ('x86_64', 'aarch64')]
+# Files of the release that are not packages to offer: the debug information, the AppImages'
+# update files and the apt repository.
+OTHER = [f'summit-browser-debug-{VERSION}-x86_64.tar.xz', f'Summit-{VERSION}-x86_64.AppImage.zsync',
+         f'Summit-{VERSION}-aarch64.AppImage.zsync', 'InRelease', 'Packages.xz', 'Release.gpg',
          'SHA256SUMS', 'SHA256SUMS.minisig', 'summit-browser.asc', 'summit-browser.gpg']
 
 
@@ -30,6 +33,8 @@ class LinuxRelease(unittest.TestCase):
     def test_package_names(self):
         self.assertEqual(sync.package(f'summit-browser-gnome_{VERSION}-1_amd64.deb'), ('summit-browser-gnome', VERSION, 'x86_64'))
         self.assertEqual(sync.package(f'summit-browser-{VERSION}-1.aarch64.rpm'), ('summit-browser', VERSION, 'arm64'))
+        self.assertEqual(sync.package(f'Summit-{VERSION}-aarch64.AppImage'), ('summit-appimage', VERSION, 'arm64'))
+        self.assertEqual(sync.package(f'Summit-{VERSION}-x86_64.AppImage'), ('summit-appimage', VERSION, 'x86_64'))
         for name in OTHER:
             self.assertEqual(sync.package(name), (None, None, None), name)
 
@@ -61,6 +66,7 @@ class LinuxRelease(unittest.TestCase):
                 page = (root / 'dist/download/index.html').read_text()
                 self.assertEqual(page.count('id="linux"'), 1)
                 self.assertEqual('class="dl-card" id="linux"' in page, available)
+                self.assertEqual(page.count('id="appimage"'), int(available))
                 for name in FILES:
                     self.assertEqual(page.count(f'/latest-linux/{name}"'), int(available), name)
                 self.assertNotIn('debug', page.split('id="linux"')[1].split('</section>')[0])
