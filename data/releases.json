@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T16:22:21Z",
+ "fetched": "2026-12-16T16:28:35Z",
  "releases": {
   "latest": {
    "tag": "latest",
@@ -314,18 +314,18 @@
   },
   "latest-windows": {
    "tag": "latest-windows",
-   "published": "2026-12-16T16:22:01Z",
-   "commit": "218b6e4",
+   "published": "2026-12-16T16:28:14Z",
+   "commit": "edec9d6",
    "url": "https://github.com/airos-works/summit/releases/tag/latest-windows",
    "assets": [
     {
-     "file": "Summit-0.1.96.1-x64-Setup.exe",
+     "file": "Summit-0.1.97.1-x64-Setup.exe",
      "package": "summit-windows",
-     "version": "0.1.96.1",
+     "version": "0.1.97.1",
      "arch": "x86_64",
-     "size": 69102742,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-windows/Summit-0.1.96.1-x64-Setup.exe",
-     "sha256": "d73b530c35f86f41c01af4f9617f932167c39e4c864728b5b539829455c61f85"
+     "size": 69102990,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-windows/Summit-0.1.97.1-x64-Setup.exe",
+     "sha256": "3821fe6381963c444d4effd36f55d7a8d8fa4622785b08fdb2defdf483140aeb"
     }
    ]
   }
