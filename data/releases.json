@@ -1,20 +1,20 @@
 {
- "fetched": "2026-12-17T05:43:00Z",
+ "fetched": "2026-12-17T06:05:33Z",
  "releases": {
   "latest": {
    "tag": "latest",
-   "published": "2026-12-17T01:51:27Z",
-   "commit": "af9e9b8",
+   "published": "2026-12-17T06:04:54Z",
+   "commit": "101ad05",
    "url": "https://github.com/airos-works/summit/releases/tag/latest",
    "assets": [
     {
-     "file": "summit-0.1.0.git20261217.0046-1-arm64.hpkg",
+     "file": "summit-0.1.0.git20261217.0529-1-arm64.hpkg",
      "package": "summit",
-     "version": "0.1.0.git20261217.0046",
+     "version": "0.1.0.git20261217.0529",
      "arch": "arm64",
-     "size": 33804839,
-     "url": "https://github.com/airos-works/summit/releases/download/latest/summit-0.1.0.git20261217.0046-1-arm64.hpkg",
-     "sha256": "fbb7ffcbdb4f08ea74f7ed77f6b52121cc48139f3686a9faed3726ec846a26a9"
+     "size": 33809567,
+     "url": "https://github.com/airos-works/summit/releases/download/latest/summit-0.1.0.git20261217.0529-1-arm64.hpkg",
+     "sha256": "aa8081e0d6554f93959d65e856463f137ff6dec95115d93b02b6206294563b66"
     },
     {
      "file": "summit_tor-0.4.9.18-5-arm64.hpkg",
@@ -26,31 +26,31 @@
      "sha256": "11ae49d21c7182602f14dcc125af2420df3708ba9360cec50bbb8bd4d5a5650d"
     },
     {
-     "file": "summit_webkit-1.10.1.git20261217.0046-1-arm64.hpkg",
+     "file": "summit_webkit-1.10.1.git20261217.0529-1-arm64.hpkg",
      "package": "summit_webkit",
-     "version": "1.10.1.git20261217.0046",
+     "version": "1.10.1.git20261217.0529",
      "arch": "arm64",
-     "size": 110684224,
-     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkit-1.10.1.git20261217.0046-1-arm64.hpkg",
-     "sha256": "b1c5229d7d46cb3742ca4e650a7b760404f77673fac3e8767ff0ea0b0f82f778"
+     "size": 110684192,
+     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkit-1.10.1.git20261217.0529-1-arm64.hpkg",
+     "sha256": "61c57ab0d4128da562df4d9861e57f566be7fac3306692a89c40bf2c93f2ab56"
     },
     {
-     "file": "summit_webkitlegacy-1.10.1.git20261217.0046-1-arm64.hpkg",
+     "file": "summit_webkitlegacy-1.10.1.git20261217.0529-1-arm64.hpkg",
      "package": "summit_webkitlegacy",
-     "version": "1.10.1.git20261217.0046",
+     "version": "1.10.1.git20261217.0529",
      "arch": "arm64",
-     "size": 858531,
-     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkitlegacy-1.10.1.git20261217.0046-1-arm64.hpkg",
-     "sha256": "cb8885074f566b1c70602a9631934407c5a77778e1ae655e473aa7323cfc9cef"
+     "size": 858517,
+     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkitlegacy-1.10.1.git20261217.0529-1-arm64.hpkg",
+     "sha256": "76d22b59bf54f8de8d0e3f62b5d20bb88cb1183a22b4a72e9e0df9476deb75e0"
     },
     {
-     "file": "summit-0.1.0.git20261217.0046-1-x86_64.hpkg",
+     "file": "summit-0.1.0.git20261217.0529-1-x86_64.hpkg",
      "package": "summit",
-     "version": "0.1.0.git20261217.0046",
+     "version": "0.1.0.git20261217.0529",
      "arch": "x86_64",
-     "size": 35153233,
-     "url": "https://github.com/airos-works/summit/releases/download/latest/summit-0.1.0.git20261217.0046-1-x86_64.hpkg",
-     "sha256": "313fb8078a83995d5bf25e6387aefa0adfa935684f5191ac5e3f8579779667a1"
+     "size": 35186540,
+     "url": "https://github.com/airos-works/summit/releases/download/latest/summit-0.1.0.git20261217.0529-1-x86_64.hpkg",
+     "sha256": "2fab76db10d3b0fad6d9281e2354c0a99ca33ab1fad00a4b0d405edf01d845ce"
     },
     {
      "file": "summit_tor-0.4.9.18-5-x86_64.hpkg",
@@ -62,39 +62,39 @@
      "sha256": "59680e699f65bec647edb2feab741af06caa0c72686bb3926439ed88e7b938dd"
     },
     {
-     "file": "summit_webkit-1.10.1.git20261217.0046-1-x86_64.hpkg",
+     "file": "summit_webkit-1.10.1.git20261217.0529-1-x86_64.hpkg",
      "package": "summit_webkit",
-     "version": "1.10.1.git20261217.0046",
+     "version": "1.10.1.git20261217.0529",
      "arch": "x86_64",
-     "size": 111564880,
-     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkit-1.10.1.git20261217.0046-1-x86_64.hpkg",
-     "sha256": "7496cc60037bcb28f88ad5423c2bcf6b9597bbe48c9e31be95443e7a6ae0a2a5"
+     "size": 111564883,
+     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkit-1.10.1.git20261217.0529-1-x86_64.hpkg",
+     "sha256": "eda5f2c868ad288a22cc828facf2df5d4091aae87d557104fa284d32cde6d303"
     },
     {
-     "file": "summit_webkitlegacy-1.10.1.git20261217.0046-1-x86_64.hpkg",
+     "file": "summit_webkitlegacy-1.10.1.git20261217.0529-1-x86_64.hpkg",
      "package": "summit_webkitlegacy",
-     "version": "1.10.1.git20261217.0046",
+     "version": "1.10.1.git20261217.0529",
      "arch": "x86_64",
-     "size": 901572,
-     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkitlegacy-1.10.1.git20261217.0046-1-x86_64.hpkg",
-     "sha256": "88a8eee207c295e93f1c4f2383b9c5a073f2f8be9ce08c42d8676db043eda6fe"
+     "size": 901570,
+     "url": "https://github.com/airos-works/summit/releases/download/latest/summit_webkitlegacy-1.10.1.git20261217.0529-1-x86_64.hpkg",
+     "sha256": "4bf975a4318333c1828fa076b361e67196453b9408835dc3f8378decb4969101"
     }
    ]
   },
   "latest-haiku": {
    "tag": "latest-haiku",
-   "published": "2026-12-17T01:51:56Z",
-   "commit": "af9e9b8",
+   "published": "2026-12-17T06:05:23Z",
+   "commit": "101ad05",
    "url": "https://github.com/airos-works/summit/releases/tag/latest-haiku",
    "assets": [
     {
-     "file": "summit-0.1.0.git20261217.0046-1-arm64.hpkg",
+     "file": "summit-0.1.0.git20261217.0529-1-arm64.hpkg",
      "package": "summit",
-     "version": "0.1.0.git20261217.0046",
+     "version": "0.1.0.git20261217.0529",
      "arch": "arm64",
-     "size": 36565815,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit-0.1.0.git20261217.0046-1-arm64.hpkg",
-     "sha256": "058ed15ab47d2633db4a9142d94fe8e2c4e35d4b367a952e37f5130280eba52b"
+     "size": 36576763,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit-0.1.0.git20261217.0529-1-arm64.hpkg",
+     "sha256": "9455dbfbba61f149fa6321bdc6c00fa18e634b237dd5238ec13e1554e5c907fe"
     },
     {
      "file": "summit_tor-0.4.9.18-5-arm64.hpkg",
@@ -106,22 +106,22 @@
      "sha256": "cbf50d3aa59aea3b8b6bb8079b7fbe1445a454d8f33247fa011ea125589044d4"
     },
     {
-     "file": "summit_webkit-1.10.1.git20261217.0046-1-arm64.hpkg",
+     "file": "summit_webkit-1.10.1.git20261217.0529-1-arm64.hpkg",
      "package": "summit_webkit",
-     "version": "1.10.1.git20261217.0046",
+     "version": "1.10.1.git20261217.0529",
      "arch": "arm64",
-     "size": 123004531,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit_webkit-1.10.1.git20261217.0046-1-arm64.hpkg",
-     "sha256": "6ee4cf38e12aec2e9c57d7c35984d08f3ae6b1ca62bcd59cb1a230a1f8efe51f"
+     "size": 123004514,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit_webkit-1.10.1.git20261217.0529-1-arm64.hpkg",
+     "sha256": "634a7385bf6ac4f194a5f1eee102b8975e356d7cf8b7d75d4439ef6e48dc1fd9"
     },
     {
-     "file": "summit-0.1.0.git20261217.0046-1-x86_64.hpkg",
+     "file": "summit-0.1.0.git20261217.0529-1-x86_64.hpkg",
      "package": "summit",
-     "version": "0.1.0.git20261217.0046",
+     "version": "0.1.0.git20261217.0529",
      "arch": "x86_64",
-     "size": 35179108,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit-0.1.0.git20261217.0046-1-x86_64.hpkg",
-     "sha256": "1a577a17435f50d345ce1330415c07b79490f34e58896e3a8ce33f747555f4d5"
+     "size": 35161853,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit-0.1.0.git20261217.0529-1-x86_64.hpkg",
+     "sha256": "c1a55fe2f188435fee6336ff6d1690021b34e92d4d212280511ade3fc0d0f8fe"
     },
     {
      "file": "summit_tor-0.4.9.18-5-x86_64.hpkg",
@@ -133,13 +133,13 @@
      "sha256": "4a87c936f74d4d8b7f4b36357295ce3cf516fcf9a7e69b6e075b90094c99964c"
     },
     {
-     "file": "summit_webkit-1.10.1.git20261217.0046-1-x86_64.hpkg",
+     "file": "summit_webkit-1.10.1.git20261217.0529-1-x86_64.hpkg",
      "package": "summit_webkit",
-     "version": "1.10.1.git20261217.0046",
+     "version": "1.10.1.git20261217.0529",
      "arch": "x86_64",
-     "size": 111939771,
-     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit_webkit-1.10.1.git20261217.0046-1-x86_64.hpkg",
-     "sha256": "d857882531e8d39b8eea9f9cfaafa6bc250d1942c2097bbee327e75dc28006bf"
+     "size": 111939782,
+     "url": "https://github.com/airos-works/summit/releases/download/latest-haiku/summit_webkit-1.10.1.git20261217.0529-1-x86_64.hpkg",
+     "sha256": "80520d00542c67979983a8d9306f99b0e5ee10d55c3cd9700757450fdfe2684e"
     }
    ]
   },
