@@ -87,6 +87,10 @@ class WindowsRelease(unittest.TestCase):
                 for script in ('build.py', 'check.py'):
                     subprocess.run([sys.executable, root / 'scripts' / script], cwd=root, check=True)
                 page = (root / 'dist/download/index.html').read_text()
+                for html in (page, (root / 'dist/index.html').read_text()):
+                    self.assertIn('docs/windows.md#code-signing-policy">Code signing policy</a>', html)
+                self.assertEqual('subject to approval' in page, available and not signed)
+                self.assertEqual('Digital Signatures' in page, signed)
                 self.assertEqual(page.count('id="windows"'), 1)
                 self.assertEqual(page.count(self.current['browser_download_url']), int(available))
                 self.assertEqual('a' * 64 in page, available)

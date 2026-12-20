@@ -253,7 +253,7 @@ def header(active):
 def footer():
     cols = [
         ('Product', [(u('/features/'), 'Features'), (u('/privacy/'), 'Privacy'), (u('/compatibility/'), 'Compatibility'), (u('/platforms/'), 'Platforms'), (u('/download/'), 'Download')]),
-        ('Developers', [(u('/developers/'), 'Developer tools'), (REPO, 'Source code'), (REPO + '/tree/main/docs', 'Documentation'), (REPO + '/releases', 'Releases')]),
+        ('Developers', [(u('/developers/'), 'Developer tools'), (REPO, 'Source code'), (REPO + '/tree/main/docs', 'Documentation'), (REPO + '/releases', 'Releases'), (DOCS + 'docs/windows.md#code-signing-policy', 'Code signing policy')]),
         ('Community', [(ISSUES, 'Report an issue'), (REDDIT, 'r/air_os on Reddit'), (AIROS, 'airos.works')]),
     ]
     links = ''.join(f'<div><h2>{h}</h2><ul>{"".join(f"<li><a href={chr(34)}{e(href)}{chr(34)}>{t}</a></li>" for href, t in items)}</ul></div>' for h, items in cols)
@@ -683,10 +683,12 @@ def android_card(rel):
 def windows_card(rel):
     installer, = rel['assets']
     if publisher := installer.get('publisher'):
-        signature = (f'Check that Windows shows <strong>{e(publisher)}</strong> as the verified publisher. '
+        signature = ('Before running Setup, open Properties → Digital Signatures → Details. '
+                     f'Check that the signature is valid, has a timestamp and names <strong>{e(publisher)}</strong> as the publisher. '
                      'A SmartScreen reputation warning can still appear for a signed download.')
     else:
-        signature = 'Windows may show an unknown publisher warning because the installer has no Authenticode signature.'
+        signature = ('Windows may show an unknown publisher warning because this installer has no Authenticode signature. '
+                     'Summit plans to use SignPath Foundation for Windows signing, subject to approval.')
     return f'''<section class="dl-card" id="windows">
 <div class="dl-head"><span class="ficon">{plogo('windows')}</span><div><h2>Windows</h2><p class="arch">{PLAT['windows']['arch']}</p></div><span class="badge available">Preview</span></div>
 <p>Run the installer to add Summit to your Start menu. It includes the browser and its WebKit engine and installs for your account without administrator rights.</p>
