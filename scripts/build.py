@@ -718,12 +718,29 @@ URIs: {LINUX_FILES}
 Suites: ./
 Signed-By: /usr/share/keyrings/summit-browser.gpg
 EOF
-sudo apt update && sudo apt install summit-browser summit-browser-gnome"""
+sudo apt update"""
 DNF_REPO = f"""sudo curl -fsSLo /etc/pki/rpm-gpg/RPM-GPG-KEY-summit-browser \\
     {LINUX_FILES}summit-browser.asc
 sudo curl -fsSLo /etc/yum.repos.d/summit-browser.repo \\
-    https://raw.githubusercontent.com/airos-works/summit/main/linux/data/summit-browser.repo
-sudo dnf install summit-browser summit-browser-kde"""
+    https://raw.githubusercontent.com/airos-works/summit/main/linux/data/summit-browser.repo"""
+
+
+def linux_commands(fmt, local):
+    manager = 'apt' if fmt == 'deb' else 'dnf'
+
+    def package(suffix):
+        name = 'summit-browser' + suffix
+        if not local:
+            return name
+        if fmt == 'deb':
+            return f'./{name}_*.deb'
+        return f'./{name}-*.rpm' if suffix else './summit-browser-[0-9]*.rpm'
+
+    commands = []
+    for label, interfaces in (('GNOME', ['-gnome']), ('KDE Plasma', ['-kde']), ('Both interfaces', ['-gnome', '-kde'])):
+        packages = ' '.join(package(suffix) for suffix in ['', *interfaces])
+        commands.append(f'<strong>{label}</strong>' + command(f'sudo {manager} install {packages}'))
+    return ''.join(commands)
 
 
 def linux_table(rel, fmt, arch):
@@ -743,14 +760,13 @@ def linux_table(rel, fmt, arch):
 def linux_card(rel):
     arches = sorted({a['arch'] for a in rel['assets']}, reverse=True)
     ver = next((a['version'] for a in rel['assets'] if a['package'] == 'summit-browser'), '')
-    systems = [('deb', 'ubuntu', 'Ubuntu and Debian', 'Ubuntu 24.04 and later, Debian 13 and later.',
-                'GNOME', '<code>summit-browser-kde_*.deb</code> for KDE Plasma',
-                'sudo apt install ./summit-browser_*.deb ./summit-browser-gnome_*.deb'),
-               ('rpm', 'fedora', 'Fedora', 'Fedora 42 and later.',
-                'KDE Plasma', '<code>summit-browser-gnome-*.rpm</code> for GNOME',
-                'sudo dnf install ./summit-browser-[0-9]*.rpm ./summit-browser-kde-*.rpm')]
-    parts = ''.join(f'<h3 class="dl-os" id="{id_}">{name} <span>.{fmt}</span></h3><p class="small muted">{note} Download the browser and the interface for your desktop into one folder and install them together. This installs the {ui} interface; use {other}:</p>'
-                    f'{command(cmd)}' + ''.join(linux_table(rel, fmt, a) for a in arches) for fmt, id_, name, note, ui, other, cmd in systems)
+    systems = [('deb', 'ubuntu', 'Ubuntu and Debian', 'Ubuntu 24.04 and later, Debian 13 and later.'),
+               ('rpm', 'fedora', 'Fedora', 'Fedora 42 and later.')]
+    parts = ''.join(f'<h3 class="dl-os" id="{id_}">{name} <span>.{fmt}</span></h3><p class="small muted">{note} '
+                    'Download the browser and your choice of interfaces for one architecture into an empty folder. '
+                    'Open a terminal there and run the matching command.</p>'
+                    + linux_commands(fmt, local=True) + ''.join(linux_table(rel, fmt, a) for a in arches)
+                    for fmt, id_, name, note in systems)
     # The AppImages, for the distributions without .deb or .rpm packages (docs/linux.md, "AppImage").
     if any(a['package'] == 'summit-appimage' for a in rel['assets']):
         parts += ('<h3 class="dl-os" id="appimage">Other distributions <span>.AppImage</span></h3><p class="small muted">Arch, openSUSE and other distributions with glibc 2.39 or later. '
@@ -761,13 +777,13 @@ def linux_card(rel):
                   + ''.join(linux_table(rel, 'AppImage', a) for a in arches))
     return f"""<section class="dl-card" id="linux">
 <div class="dl-head"><span class="ficon">{plogo('linux')}</span><div><h2>Linux</h2><p class="arch">{PLAT['linux']['arch']}</p></div><span class="badge available">Preview</span></div>
-<p>The same WebKit engine and browser as on air/OS, with a native interface for each desktop: GNOME (GTK 4 and libadwaita) or KDE Plasma (Qt 6). Install the browser package with the interface for your desktop, or both: <code>summit</code> opens the KDE interface on Plasma and LXQt and the GNOME one elsewhere.</p>
+<p>The same WebKit engine and browser as on air/OS, with a native interface for each desktop: GNOME (GTK 4 and libadwaita) or KDE Plasma (Qt 6). Fedora Workstation uses GNOME. If you install both interfaces, <code>summit</code> opens KDE on Plasma and LXQt and GNOME elsewhere. If you install just one, Summit always uses it.</p>
 <p>Pages, canvases and WebGL render on the GPU (Mesa’s drivers for Intel, AMD, NVIDIA and ARM graphics, or NVIDIA’s own driver), and video decodes in hardware through VA-API, NVDEC or V4L2 where the machine can. Without a GPU, pages render on the CPU.</p>
 {parts}
 <details class="manual"><summary>Updates: Summit’s signed apt and dnf repository</summary>
-<p>Installing <code>summit-browser</code> adds Summit’s signed package repository and its key, so Summit updates with the rest of the system: <code>apt upgrade</code>, <code>dnf upgrade</code>, GNOME Software or Discover. To install from the repository in the first place instead:</p>
-<h4>Ubuntu and Debian</h4>{command(APT_REPO)}
-<h4>Fedora</h4>{command(DNF_REPO)}
+<p>Installing <code>summit-browser</code> adds Summit’s signed package repository and its key, so Summit updates with the rest of the system: <code>apt upgrade</code>, <code>dnf upgrade</code>, GNOME Software or Discover. To install directly from the repository, run the setup command for your distribution, then choose one install command.</p>
+<h4>Ubuntu and Debian</h4>{command(APT_REPO)}{linux_commands('deb', local=False)}
+<h4>Fedora</h4>{command(DNF_REPO)}{linux_commands('rpm', local=False)}
 <p class="small muted">The packages and both repositories are signed with the key <code>{LINUX_KEY}</code> (RSA 4096, “Summit Browser Linux packages”). The repository holds the latest build only.</p></details>
 <p class="small muted">Version {e(ver)}, built by CI from <a href="{REPO}/commit/{rel['commit']}"><code>{rel['commit']}</code></a> on {day(rel['published'])}. <a href="{DOCS}docs/linux.md">Summit for Linux: features and requirements</a> · <a href="{rel['url']}">All files of this release, with signed checksums</a></p></section>
 """

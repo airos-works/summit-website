@@ -1,5 +1,7 @@
 """The Linux packages of the rolling latest-linux release, and both states of the download page."""
 import json
+import re
+from fnmatch import fnmatch
 import shutil
 import subprocess
 import sys
@@ -67,6 +69,25 @@ class LinuxRelease(unittest.TestCase):
                 self.assertEqual(page.count('id="linux"'), 1)
                 self.assertEqual('class="dl-card" id="linux"' in page, available)
                 self.assertEqual(page.count('id="appimage"'), int(available))
+                if available:
+                    buttons = re.findall(r'<strong>([^<]+)</strong><div class="cmd">.*?data-copy="(sudo (?:dnf|apt) install [^"]+)"', page)
+                    self.assertEqual(len(buttons), 12)
+                    for label, command in buttons:
+                        names = ['summit-browser']
+                        if label in ('GNOME', 'Both interfaces'):
+                            names.append('summit-browser-gnome')
+                        if label in ('KDE Plasma', 'Both interfaces'):
+                            names.append('summit-browser-kde')
+                        packages = command.split()[3:]
+                        if packages[0].startswith('./'):
+                            fmt = 'rpm' if command.startswith('sudo dnf') else 'deb'
+                            for arch in ('x86_64', 'arm64'):
+                                matches = [a['package'] for pattern in packages for a in linux['assets']
+                                           if a['arch'] == arch and a['file'].endswith('.' + fmt)
+                                           and fnmatch('./' + a['file'], pattern)]
+                                self.assertEqual(matches, names, command)
+                        else:
+                            self.assertEqual(packages, names, command)
                 for name in FILES:
                     self.assertEqual(page.count(f'/latest-linux/{name}"'), int(available), name)
                 self.assertNotIn('debug', page.split('id="linux"')[1].split('</section>')[0])
