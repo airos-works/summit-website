@@ -85,6 +85,7 @@ the build reads the releases again.
 | Compatibility `/compatibility/` | `content/compatibility.json`, the same Interop 2026/2025 and html5test.co record airos.works shows (`content/summit.json` there). Update both when Summit is re-measured. |
 | Platforms `/platforms/` | `PLATFORMS` in `build.py`; the air/OS-vs-Haiku table comes from Summit's `docs/haiku-build.md` |
 | Download `/download/` | `data/releases.json`, written by `scripts/sync.py` from the `latest` (air/OS), `latest-haiku` (Haiku x86_64 and arm64) and `latest-android` (APKs) releases, with each file's SHA-256 from the release notes |
+| Video codecs on Linux `/linux-codecs/` | `scripts/codecs_page.py`. Summit for Linux links here from videos it has no decoder for and from Preferences (`HelpPage` in its `src/core/VideoCodecHelp.cpp`): keep the path and the ids `fedora`, `fedora-atomic`, `debian-ubuntu` and `appimage`. Its commands were run in containers of each system. |
 | Developers `/developers/` | `developers()` in `build.py`: developer tools, MCP server, WebDriver, extension APIs, building |
 
 Feature text is written from Summit's README and `docs/` and was reviewed

@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import codecs_page  # noqa: E402
 import privacy_page  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -778,7 +779,7 @@ def linux_card(rel):
     return f"""<section class="dl-card" id="linux">
 <div class="dl-head"><span class="ficon">{plogo('linux')}</span><div><h2>Linux</h2><p class="arch">{PLAT['linux']['arch']}</p></div><span class="badge available">Preview</span></div>
 <p>The same WebKit engine and browser as on air/OS, with a native interface for each desktop: GNOME (GTK 4 and libadwaita) or KDE Plasma (Qt 6). Fedora Workstation uses GNOME. If you install both interfaces, <code>summit</code> opens KDE on Plasma and LXQt and GNOME elsewhere. If you install just one, Summit always uses it.</p>
-<p>Pages, canvases and WebGL render on the GPU (Mesa’s drivers for Intel, AMD, NVIDIA and ARM graphics, or NVIDIA’s own driver), and video decodes in hardware through VA-API, NVDEC or V4L2 where the machine can. Without a GPU, pages render on the CPU.</p>
+<p>Pages, canvases and WebGL render on the GPU (Mesa’s drivers for Intel, AMD, NVIDIA and ARM graphics, or NVIDIA’s own driver), and video decodes in hardware through VA-API, NVDEC or V4L2 where the machine can. Without a GPU, pages render on the CPU. If a video stays black, see <a href="{u('/linux-codecs/')}">Video codecs on Linux</a>.</p>
 {parts}
 <details class="manual"><summary>Updates: Summit’s signed apt and dnf repository</summary>
 <p>Installing <code>summit-browser</code> adds Summit’s signed package repository and its key, so Summit updates with the rest of the system: <code>apt upgrade</code>, <code>dnf upgrade</code>, GNOME Software or Discover. To install directly from the repository, run the setup command for your distribution, then choose one install command.</p>
@@ -927,6 +928,7 @@ def main():
     platforms()
     download()
     developers()
+    codecs_page.build(sys.modules[__name__])
     privacy_page.build(sys.modules[__name__])
     not_found()
     sitemap()
