@@ -807,6 +807,9 @@ def download():
     soon = ''.join(f'''<article class="dl-soon" id="{p['id']}"><span class="ficon">{plogo(p)}</span><div><h3>{p['name']}</h3>
 <p>{e(p['text'])}</p></div><span class="badge {p['status']}">{STATUS[p['status']]}</span></article>''' for p in PLATFORMS if p['status'] != 'available')
     cmd = 'pkgman install ./summit_webkit-*.hpkg ./summit-*.hpkg'
+    # Packages can be newer than the newest image: say so before the download.
+    air_needs = (f'<p>These packages need air/OS <strong>{e(air["needs"])}</strong> or newer. If yours is older, they will not install: '
+                 'update air/OS first with the System Updater app. When it finds nothing newer yet, keep the Summit you have until it does.</p>\n' if air.get('needs') else '')
     # Shortcuts to each platform's card (or its "coming soon" entry), in a fixed order.
     jump = ''.join(f'<a class="btn ghost small" href="#{pid}">{plogo(pid)}{PLAT[pid]["name"]}'
                    + ('' if PLAT[pid]['status'] == 'available' else ' <span class="muted">(soon)</span>') + '</a>'
@@ -821,8 +824,8 @@ def download():
 <div class="dl-head"><span class="ficon">{plogo('airos')}</span><div><h2>air/OS</h2><p class="arch">x86-64 · ARM64</p></div><span class="badge available">Included</span></div>
 <p>Summit is already the default browser in every <a href="{AIROS}">air/OS image</a>. It updates itself: <strong>File › Check for Updates…</strong> finds the newest build, shows what changed and restarts into it with your tabs.</p>
 <details class="manual"><summary>Install or reinstall the packages by hand</summary>
-<p>Download the browser and its engine for your machine and install them together with <code>pkgman install</code>, or copy both into <code>/boot/system/packages</code>.</p>
-{air_tabs}<p class="small muted"><a href="{air['url']}">All files of this release</a></p></details></section>
+<p>Download the browser and its engine for your machine and install them together with <code>pkgman install</code>.</p>
+{air_needs}{air_tabs}<p class="small muted"><a href="{air['url']}">All files of this release</a></p></details></section>
 
 <section class="dl-card" id="haiku">
 <div class="dl-head"><span class="ficon">{plogo('haiku')}</span><div><h2>Haiku R1/beta6</h2><p class="arch">{hk_arch}</p></div><span class="badge available">Available</span></div>

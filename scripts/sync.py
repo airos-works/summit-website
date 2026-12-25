@@ -147,8 +147,13 @@ def release(tag):
                        'size': asset['size'], 'url': asset['browser_download_url'],
                        'sha256': sums.get(asset['name']) or (digest[7:] if digest.startswith('sha256:') else None)})
     assets.sort(key=lambda a: (a['arch'], a['package']))
-    return {'tag': tag, 'published': data.get('published_at'), 'commit': commit[:7],
-            'url': data.get('html_url'), 'assets': assets}
+    result = {'tag': tag, 'published': data.get('published_at'), 'commit': commit[:7],
+              'url': data.get('html_url'), 'assets': assets}
+    # The oldest system the packages install on (airos-ci apps/publish.sh).
+    needs = re.search(r'Needs air/OS (hrev[0-9_]+) or newer', data.get('body') or '')
+    if needs:
+        result['needs'] = needs.group(1)
+    return result
 
 
 def main():
