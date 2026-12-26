@@ -84,6 +84,7 @@ the build reads the releases again.
 | Privacy `/privacy/` | `scripts/privacy_page.py`: the defaults table, one section per protection, the blocker's page-load and Cover Your Tracks measurements, Summit's own connections and the open privacy issues; written from Summit's `browser-privacy.md`, `content-blocker.md`, `fingerprinting.md`, `link-and-network-privacy.md`, `tor-windows.md`, `vpn.md` and `safe-browsing.md`, reviewed against Summit `fc5d3c3` on 5 December 2026 (`REVIEWED`). The Features page's privacy category links to it. |
 | Compatibility `/compatibility/` | `content/compatibility.json`, the same Interop 2026/2025 and html5test.co record airos.works shows (`content/summit.json` there). Update both when Summit is re-measured. |
 | Platforms `/platforms/` | `PLATFORMS` in `build.py`; the air/OS-vs-Haiku table comes from Summit's `docs/haiku-build.md` |
+| Migrate `/migrate/` | `scripts/migrate_pages.py` builds the overview, menu entries and guides for Edge, Chrome, Firefox, Safari and Arc. Check import support in Summit’s `docs/bookmarks.md`, `docs/linux.md` and `docs/windows.md`. The guides link to vendor export instructions and the measurements. Compare scores only on the same device. |
 | Download `/download/` | `data/releases.json`, written by `scripts/sync.py` from the `latest` (air/OS), `latest-haiku` (Haiku x86_64 and arm64) and `latest-android` (APKs) releases, with each file's SHA-256 from the release notes |
 | Video codecs on Linux `/linux-codecs/` | `scripts/codecs_page.py`. Summit for Linux links here from videos it has no decoder for and from Preferences (`HelpPage` in its `src/core/VideoCodecHelp.cpp`): keep the path and the ids `fedora`, `fedora-atomic`, `debian-ubuntu` and `appimage`. Its commands were run in containers of each system. |
 | Developers `/developers/` | `developers()` in `build.py`: developer tools, MCP server, WebDriver, extension APIs, building |
@@ -132,8 +133,13 @@ closing call to action.
   is not. The download page's "You seem to be on…" line in `site.js` carries
   the same two links.
 
-Screenshots in `static/assets/screenshots/` are real captures of Summit on
-air/OS. `summit-hero.png` and `summit-update.png` were taken on the X399 on
+The five `import-*.png` screenshots in `static/assets/screenshots/` show Summit
+for GNOME on Ubuntu 24.04, release `0.1.0.git20261226.2106`. They were taken
+on 27 December 2026 in an isolated session with sample browser profiles.
+The bookmarks page shows an HTML import with two example links. The Arc
+guide shows how to create a Space after recovering the links.
+
+The other screenshots in that folder show Summit on air/OS. `summit-hero.png` and `summit-update.png` were taken on the X399 on
 28 November 2026 (Summit 0.1.0~git20261125.2217, a clean profile).
 `summit-shield.jpg` (the shield panel on allrecipes.com) and
 `summit-privacy-report.png` were taken on the X399 on 5 December 2026 with a

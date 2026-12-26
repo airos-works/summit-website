@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codecs_page  # noqa: E402
+import migrate_pages  # noqa: E402
 import privacy_page  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -203,7 +204,7 @@ def platform_strip():
 
 # ---------------------------------------------------------------- layout
 
-NAV = [('/features/', 'Features'), ('/privacy/', 'Privacy'), ('/compatibility/', 'Compatibility'), ('/platforms/', 'Platforms'), ('/developers/', 'Developers')]
+NAV = [('/features/', 'Features'), ('/privacy/', 'Privacy'), ('/compatibility/', 'Compatibility'), ('/platforms/', 'Platforms'), ('/migrate/', 'Migrate'), ('/developers/', 'Developers')]
 
 PRIV_MENU = [
     ('/privacy/#blocker', 'Ad and tracker blocker', 'Built in, with shields for every site'),
@@ -233,12 +234,21 @@ def header(active):
         cls = ' class="active" aria-current="page"' if active == path else ''
         return f'<a href="{u(path)}"{cls}>{label}</a>'
 
+    guides = ''.join(item(migrate_pages.path_for(slug), name)
+                     for slug, (name, _) in migrate_pages.BROWSERS.items())
+    migrate = item('/migrate/', 'Migrate')
+    if active and active.startswith('/migrate/') and active != '/migrate/':
+        migrate = f'<a href="{u("/migrate/")}" class="active" aria-current="location">Migrate</a>'
+
     nav = (f'<div class="nav-menu">{item("/features/", "Features")}<div class="dropdown mega" role="group" aria-label="Features">'
            f'<div class="mega-grid">{mega}</div><a class="mega-all" href="{u("/features/")}">Every feature {icon("arrow", "icon tiny")}</a></div></div>'
            + f'<div class="nav-menu">{item("/privacy/", "Privacy")}<div class="dropdown" role="group" aria-label="Privacy">{priv}</div></div>'
            + item('/compatibility/', 'Compatibility') + item('/platforms/', 'Platforms')
+           + f'<div class="nav-menu">{migrate}<div class="dropdown migrate-menu" role="group" aria-label="Migrate from">{guides}</div></div>'
            + f'<div class="nav-menu">{item("/developers/", "Developers")}<div class="dropdown" role="group" aria-label="Developers">{dev}</div></div>')
-    mobile = ''.join(f'<a href="{u(p)}">{t}</a>' for p, t in NAV + [('/download/', 'Download')])
+    mobile = ''.join(
+        f'<details><summary>Migrate</summary>{item(p, "All migration guides")}{guides}</details>'
+        if p == '/migrate/' else item(p, t) for p, t in NAV + [('/download/', 'Download')])
     mobile += f'<a href="{REPO}">GitHub {icon("external", "icon tiny")}</a>'
     return f'''<header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="{u('/')}" aria-label="Summit home"><img src="{asset('summit.svg')}" alt="" width="36" height="36"><span>Summit</span></a>
@@ -253,7 +263,7 @@ def header(active):
 
 def footer():
     cols = [
-        ('Product', [(u('/features/'), 'Features'), (u('/privacy/'), 'Privacy'), (u('/compatibility/'), 'Compatibility'), (u('/platforms/'), 'Platforms'), (u('/download/'), 'Download')]),
+        ('Product', [(u('/features/'), 'Features'), (u('/privacy/'), 'Privacy'), (u('/compatibility/'), 'Compatibility'), (u('/platforms/'), 'Platforms'), (u('/migrate/'), 'Migrate'), (u('/download/'), 'Download')]),
         ('Developers', [(u('/developers/'), 'Developer tools'), (REPO, 'Source code'), (REPO + '/tree/main/docs', 'Documentation'), (REPO + '/releases', 'Releases'), (DOCS + 'docs/windows.md#code-signing-policy', 'Code signing policy')]),
         ('Community', [(ISSUES, 'Report an issue'), (REDDIT, 'r/air_os on Reddit'), (AIROS, 'airos.works')]),
     ]
@@ -931,6 +941,7 @@ def main():
     platforms()
     download()
     developers()
+    migrate_pages.build(sys.modules[__name__])
     codecs_page.build(sys.modules[__name__])
     privacy_page.build(sys.modules[__name__])
     not_found()
